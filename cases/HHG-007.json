@@ -231,5 +231,5 @@
   "stop_reason": "Probability 0.02 with 5 independent evidence items \u2014 defensible stop (policy 6).",
   "tool_calls": 10,
   "tokens": 2700,
-  "latency_s": 6.4
+  "latency_s": 8.9
 }

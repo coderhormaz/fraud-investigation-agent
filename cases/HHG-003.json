@@ -210,5 +210,5 @@
   "stop_reason": "Pattern none corroborated at 0.25; actions follow policy.",
   "tool_calls": 10,
   "tokens": 2400,
-  "latency_s": 6.5
+  "latency_s": 9.2
 }

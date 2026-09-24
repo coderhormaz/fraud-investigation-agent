@@ -319,6 +319,9 @@ def investigate(case_row: dict) -> dict:
     if verdict == "legitimate":
         pattern, pattern_desc = "none", ""
         affected, exposure, first_susp = [], 0.0, ""
+        # Cleared alert: drop ring links too — no other card is implicated.
+        connected_cards = set()
+        dk = None  # device profile cleared with the alert (stays in evidence history)
         final = [{"action": "CLOSE_NO_FRAUD", "route": "auto", "reason": "legitimate: alert cleared as false alarm"},
                  {"action": "GENERATE_REPORT", "route": "auto", "reason": "record the investigation"}]
     # SAR decision (3a): file only on fraud; sar.file must agree with FILE_REPORT in final
@@ -346,7 +349,7 @@ def investigate(case_row: dict) -> dict:
     pattern_desc = ""
     if pattern == "undocumented":
         pattern_desc = (f"Coordinated cross-card abuse centered on {shared_origin or 'a shared origin'}: "
-                        f"{len(affected)} linked transactions (${exposure:,.2f}) across {len(connected_cards)+1} cards "
+                        f"{len(affected)} linked transaction{'s' if len(affected) != 1 else ''} (${exposure:,.2f}) across {len(connected_cards)+1} cards "
                         f"matching no documented pattern; found via device/email fan-out from the flagged transaction.")
 
     first_susp = min(affected, key=lambda x: T[x]["_ts"]) if affected and all(x in T and T[x]["_ts"] for x in affected) else (affected[0] if affected else "")

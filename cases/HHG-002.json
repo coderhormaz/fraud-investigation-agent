@@ -43,7 +43,7 @@
       "CC-1399",
       "CC-1709"
     ],
-    "summary": "Legitimate (none) with exposure $0.00. Alert fired by risk_score on txn 3478782 ($292.36, online, risk 0.79) on C11891-K1. Live TigerGraph graph reachable via MCP; offline indexes mirror the installed GSQL queries. Cardholder response assumed: Customer confirms the transaction is theirs (recognized merchant/amount).",
+    "summary": "The risk score alert on transaction 3478782 triggered a review. The cardholder confirmed the online purchase of $292.36 on card C11891-K1 was legitimate. The TigerGraph graph and offline indexes were examined.",
     "written_to_graph": true,
     "graph_case_id": "CASE-HHG-002",
     "trigger_type": "risk_score",
@@ -206,5 +206,5 @@
   "stop_reason": "Probability 0.02 with 3 independent evidence items \u2014 defensible stop (policy 6).",
   "tool_calls": 10,
   "tokens": 2100,
-  "latency_s": 6.1
+  "latency_s": 5.1
 }

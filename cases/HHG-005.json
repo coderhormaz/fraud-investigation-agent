@@ -337,7 +337,7 @@
   "sar": {
     "file": true,
     "reason": "R2/R6/R9: confirmed fraud with shared origin (shared device profile iOS Device | iOS 9.3.5 | mobile safari 9.0 | 1024x768)",
-    "narrative": "Subject C02923 and associated card C02923-K1 were identified in a suspicious activity report. On 2016-12-07 the card was used for a single linked transaction that totaled 100.07 dollars. The transaction was recorded as flagged transaction 3523199 for the full amount of 100.07 dollars. The activity occurred.",
+    "narrative": "Card C02923-K1 (customer C02923) used for 1 linked transactions totaling $100.07, including flagged txn 3523199 ($100.07) Subjects C02923, C02923-K1, C01104-K2, C01138-K2, C01155-K2. Activity dates 2016-12-07 to 2016-12-07 totaling $100.07. Location/channel: online channel, billing region 330.0. Method: card not present fraud via online channel from New device. Sequence + customer denial + shared origin shared device profile iOS Device | iOS 9.3.5 | mobile safari 9.0 | 1024x768 inconsistent with legitimate use; risk score was only the trigger, evidence confirms.",
     "subjects": [
       "C02923",
       "C02923-K1",
@@ -354,5 +354,5 @@
   "stop_reason": "Probability 0.95 with 5 independent evidence items \u2014 defensible stop (policy 6).",
   "tool_calls": 11,
   "tokens": 2700,
-  "latency_s": 10.1
+  "latency_s": 10.9
 }

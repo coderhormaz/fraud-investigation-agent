@@ -567,7 +567,7 @@
   "sar": {
     "file": true,
     "reason": "R2/R6/R9: confirmed fraud with shared origin (shared device profile SM-G610F Build/NRD90M |  | chrome 66.0 for android | )",
-    "narrative": "The subject identified as customer C11923 used the payment card designated C11923-K2. Between 2016-08-07 and 2016-12-29 the card was used for nine linked transactions that together total 173.56 dollars. One of the transactions, identifier 3583368, was for 131.30 dollars and was flagged by the monitoring system. All activity occurred through the online channel and the billing region recorded as the cardholder's home region. The pattern began with a series of small online authorizations each under five dollars that were completed within an hour. Those small authorizations were followed by the larger purchase that included the flagged.",
+    "narrative": "Card C11923-K2 (customer C11923) used for 9 linked transactions totaling $173.56, including flagged txn 3583368 ($131.30) Subjects C11923, C11923-K2, C03938-K1, C05595-K1, C05678-K1. Activity dates 2016-08-07 to 2016-12-29 totaling $173.56. Location/channel: online channel, billing region . Method: Small online authorizations under $5 within an hour followed by larger purchase. Sequence + customer denial + shared origin shared device profile SM-G610F Build/NRD90M |  | chrome 66.0 for android |  inconsistent with legitimate use; risk score was only the trigger, evidence confirms.",
     "subjects": [
       "C11923",
       "C11923-K2",
@@ -584,5 +584,5 @@
   "stop_reason": "Probability 0.97 with 9 independent evidence items \u2014 defensible stop (policy 6).",
   "tool_calls": 11,
   "tokens": 3900,
-  "latency_s": 9.5
+  "latency_s": 10.9
 }

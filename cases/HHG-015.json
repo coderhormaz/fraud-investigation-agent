@@ -371,7 +371,7 @@
   "sar": {
     "file": true,
     "reason": "R2/R6/R9: confirmed fraud with shared origin (shared device profile Trident/7.0 | Windows 8.1 | ie 11.0 for desktop | 1680x1050)",
-    "narrative": "The investigation identified customer C03042 and associated accounts C03042-K1 C00681-K1 C00735-K1 C01109-K2 as subjects. On 2016-11-17 the card C03042-K1 was used for two linked online transactions that together amounted to 599.94 dollars. One of the transactions, identified as 3464869, was flagged for the full amount of 599.94 dollars. Both transactions originated from billing region 327.0 through an online channel. The activity was traced to a new device that accessed the account after an apparent takeover. The device profile reported a Trident/7.",
+    "narrative": "The subject identified as customer C03042 and the associated card C03042-K1 conducted two linked transactions on 2016-11-17. Both transactions were processed through an online channel and the billing region was recorded as 327.0. The total amount of the linked activity was $599.94, with the flagged transaction 3464869 accounting for $599.94. Investigation of the device fingerprint revealed a new device using the Trident/7.0 Windows 8.1 ie.",
     "subjects": [
       "C03042",
       "C03042-K1",
@@ -388,5 +388,5 @@
   "stop_reason": "Probability 0.88 with 8 independent evidence items \u2014 defensible stop (policy 6).",
   "tool_calls": 11,
   "tokens": 3600,
-  "latency_s": 14.1
+  "latency_s": 13.0
 }

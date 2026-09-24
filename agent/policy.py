@@ -44,7 +44,7 @@ def final_after_verify(prob: float, response: str, exposure: float, pattern: str
                        recurring_match: bool, creds_compromised: bool) -> list:
     """response: denies | confirms | no_reply | none"""
     acts = []
-    if response == "confirms" or recurring_match and response != "denies":
+    if response == "confirms" or (recurring_match and response != "denies"):
         if recurring_match:
             return [("CREATE_CASE","R7: disputed but matches recurring pattern"),
                     ("VERIFY_WITH_CUSTOMER","R7"), ("WARN_CUSTOMER","R7: reminder, do not block")]
@@ -61,9 +61,7 @@ def final_after_verify(prob: float, response: str, exposure: float, pattern: str
         acts += [("MONITOR_CARD","R4: no reply, monitor"), ("DECLINE_TRANSACTION","R4: decline pending")]
         if exposure > 500: acts.append(("ESCALATE_TO_ANALYST","R4/R8: exposure>$500"))
         return acts
-    # no evidence requested: escalate/stop logic
-    if prob >= 0.85 or prob <= 0.15:
-        pass
+    # no evidence requested: escalate/stop logic (stop bands handled by caller per policy 6)
     if prob < 0.5 and pattern == "none":
         return [("CLOSE_NO_FRAUD","low probability, no pattern"), ("GENERATE_REPORT","record")]
     acts.append(("CREATE_CASE","3a: prob>=0.30, open case"))

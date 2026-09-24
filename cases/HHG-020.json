@@ -8,19 +8,8 @@
     "pattern_description": "",
     "affected_txn_ids": [],
     "first_suspicious_txn_id": "",
-    "connected_card_ids": [
-      "C00750-K3",
-      "C00768-K2",
-      "C00854-K2",
-      "C00895-K1",
-      "C01109-K2",
-      "C01155-K2",
-      "C01877-K1",
-      "C01909-K2"
-    ],
-    "connected_device_profiles": [
-      "Trident/7.0 | Windows 10 | ie 11.0 for desktop | 1920x1080"
-    ],
+    "connected_card_ids": [],
+    "connected_device_profiles": [],
     "exposure_usd": 0.0,
     "evidence": [
       {
@@ -152,42 +141,6 @@
           "channel": "online"
         },
         {
-          "id": "C00750-K3",
-          "kind": "card",
-          "label": "C00750-K3",
-          "detail": "shared origin: shared device profile Trident/7.0 | Windows 10 | ie 11.0 for"
-        },
-        {
-          "id": "C00768-K2",
-          "kind": "card",
-          "label": "C00768-K2",
-          "detail": "shared origin: shared device profile Trident/7.0 | Windows 10 | ie 11.0 for"
-        },
-        {
-          "id": "C00854-K2",
-          "kind": "card",
-          "label": "C00854-K2",
-          "detail": "shared origin: shared device profile Trident/7.0 | Windows 10 | ie 11.0 for"
-        },
-        {
-          "id": "C00895-K1",
-          "kind": "card",
-          "label": "C00895-K1",
-          "detail": "shared origin: shared device profile Trident/7.0 | Windows 10 | ie 11.0 for"
-        },
-        {
-          "id": "C01109-K2",
-          "kind": "card",
-          "label": "C01109-K2",
-          "detail": "shared origin: shared device profile Trident/7.0 | Windows 10 | ie 11.0 for"
-        },
-        {
-          "id": "Trident/7.0 | Windows 10 | ie 11.0 for desktop | 1920x1080",
-          "kind": "device",
-          "label": "Trident/7.0 | Windows 10 | ie 11.0 for des",
-          "detail": "shared device profile Trident/7.0 | Windows 10 | ie 11.0 for desktop | 1920x1080"
-        },
-        {
           "id": "CC-0031",
           "kind": "prior",
           "label": "CC-0031",
@@ -228,36 +181,6 @@
           "from": "C12265-K2",
           "to": "3509359",
           "label": "flagged"
-        },
-        {
-          "from": "C12265-K2",
-          "to": "C00750-K3",
-          "label": "shared origin"
-        },
-        {
-          "from": "C12265-K2",
-          "to": "C00768-K2",
-          "label": "shared origin"
-        },
-        {
-          "from": "C12265-K2",
-          "to": "C00854-K2",
-          "label": "shared origin"
-        },
-        {
-          "from": "C12265-K2",
-          "to": "C00895-K1",
-          "label": "shared origin"
-        },
-        {
-          "from": "C12265-K2",
-          "to": "C01109-K2",
-          "label": "shared origin"
-        },
-        {
-          "from": "C12265-K2",
-          "to": "Trident/7.0 | Windows 10 | ie 11.0 for desktop | 1920x1080",
-          "label": "uses"
         },
         {
           "from": "CASE-HHG-020",
@@ -332,5 +255,5 @@
   "stop_reason": "Probability 0.02 with 7 independent evidence items \u2014 defensible stop (policy 6).",
   "tool_calls": 11,
   "tokens": 3300,
-  "latency_s": 7.9
+  "latency_s": 7.1
 }

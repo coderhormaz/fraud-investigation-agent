@@ -49,7 +49,9 @@ def validate(a: dict, txn_lookup: dict | None = None) -> list:
     if c["verdict"] == "fraud" and c["pattern"] == "none": errs.append("fraud must name a pattern")
     if c["verdict"] == "fraud" and c["status"] != "closed_fraud": errs.append("fraud must be closed_fraud")
     if c["verdict"] == "uncertain" and c["status"] not in ("escalated","open"): errs.append("uncertain must be escalated/open")
-    if not c["summary"] or not (2 <= len([s for s in c["summary"].split(". ") if s.strip()]) <= 8):
+    if c["verdict"] != "legitimate" and c.get("flagged_txn_id") and str(c["flagged_txn_id"]) not in [str(x) for x in c["affected_txn_ids"]]:
+        errs.append("flagged txn must be in affected_txn_ids")
+    if not c["summary"] or not (2 <= len([s for s in c["summary"].split(". ") if s.strip()]) <= 6):
         errs.append("summary should be 2-6 sentences")
     if not c["written_to_graph"] or not c["graph_case_id"]: errs.append("case must be written to graph")
     for side in ("initial","final"):

@@ -367,7 +367,7 @@
   "sar": {
     "file": true,
     "reason": "R2/R6/R9: confirmed fraud with exposure>$1000; shared origin (shared device profile Windows | Windows 10 | edge 16.0 | 1366x768)",
-    "narrative": "Card C10434-K1 (customer C10434) used for 1 linked transactions totaling $1,000.03, including flagged txn 3506725 ($1000.03) Subjects C10434, C10434-K1, C00094-K4, C00288-K1, C00416-K1. Activity dates 2016-12-02 to 2016-12-02 totaling $1,000.03. Location/channel: online channel, billing region 469.0. Method: card not present fraud via online channel from New device. Sequence + customer denial + shared origin shared device profile Windows | Windows 10 | edge 16.0 | 1366x768 inconsistent with legitimate use; risk score was only the trigger, evidence confirms.",
+    "narrative": "The card identified as C10434-K1 belonging to customer C10434 was used for two linked online transactions on 2016-12-02. The combined amount of the transactions was $1,000.03, with the primary flagged transaction recorded as 3506725 for $1,000.03. Both transactions were processed through an online channel and the billing region was recorded as 469.0. The activity was classified as card not present fraud because the purchases were made without the physical card. The transactions originated from a new device that reported a Windows operating system, Windows 10, Edge version 16.0 and a screen resolution of 1366x768. The device profile differed from the customer's typical usage patterns and.",
     "subjects": [
       "C10434",
       "C10434-K1",
@@ -384,5 +384,5 @@
   "stop_reason": "Probability 0.97 with 7 independent evidence items \u2014 defensible stop (policy 6).",
   "tool_calls": 11,
   "tokens": 3300,
-  "latency_s": 12.1
+  "latency_s": 10.8
 }

@@ -5,7 +5,7 @@
     "verdict": "uncertain",
     "fraud_probability": 0.48,
     "pattern": "undocumented",
-    "pattern_description": "Coordinated cross-card abuse centered on shared device profile SM-G935F Build/NRD90M | Android 7.0 | chrome 62.0 for androi: 1 linked transactions ($74.96) across 6 cards matching no documented pattern; found via device/email fan-out from the flagged transaction.",
+    "pattern_description": "Coordinated cross-card abuse centered on shared device profile SM-G935F Build/NRD90M | Android 7.0 | chrome 62.0 for androi: 1 linked transaction ($74.96) across 6 cards matching no documented pattern; found via device/email fan-out from the flagged transaction.",
     "affected_txn_ids": [
       "3478561"
     ],
@@ -343,5 +343,5 @@
   "stop_reason": "Evidence response settled verdict at 0.48; connected cards protected.",
   "tool_calls": 11,
   "tokens": 2700,
-  "latency_s": 7.9
+  "latency_s": 7.7
 }

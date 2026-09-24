@@ -442,5 +442,5 @@
   "stop_reason": "Denial settled verdict at 0.62; connected cards protected.",
   "tool_calls": 10,
   "tokens": 3000,
-  "latency_s": 6.0
+  "latency_s": 6.3
 }

@@ -337,7 +337,7 @@
   "sar": {
     "file": true,
     "reason": "R2/R6/R9: confirmed fraud with shared origin (shared device profile Windows |  | edge 16.0 | )",
-    "narrative": "The card C09988-K1, issued to customer C09988, was used for two linked transactions on 2016-12-11 that total $59.67. One of those transactions, transaction number 3534820, was flagged for suspicious activity and also totaled $59.67. Both transactions were conducted online through the bank's web channel and the billing region was recorded as the United States. The card was used in a card not present scenario from a new device that was not previously associated with the customer. Device profiling shows the operating system was Windows and the browser was.",
+    "narrative": "The subject C09988 and the associated card C09988-K1 were identified as the source of two linked online transactions on 2016-12-11 that together total $59.67. The flagged transaction 3534820 for $59.67 occurred through an online channel and was billed to the region associated with the card. The activity was conducted as a card not present fraud using a new device that reported a Windows operating system and Edge version 16.0. The device profile does not match the historical usage pattern for customer C09988, indicating an inconsistent environment for legitimate purchases. The customer has denied authorizing these transactions, creating a conflict between the reported activity and the account holder's statement. The sequence of events, the denial, and the shared origin device profile collectively raise suspicion of fraudulent behavior. The risk scoring model initially flagged the activity, and.",
     "subjects": [
       "C09988",
       "C09988-K1",
@@ -354,5 +354,5 @@
   "stop_reason": "Probability 0.95 with 6 independent evidence items \u2014 defensible stop (policy 6).",
   "tool_calls": 11,
   "tokens": 3000,
-  "latency_s": 8.1
+  "latency_s": 11.3
 }
