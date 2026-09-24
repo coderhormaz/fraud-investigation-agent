@@ -1,0 +1,35 @@
+/* FraudGraph schema — HHGOA IEEE-CIS edition
+   Run in GSQL shell or via pyTigerGraph. Requires TigerGraph 4.1+ (4.2+ for VECTOR).
+   Edges are UNDIRECTED on purpose: fraud-ring traversal walks both ways
+   (card->txn and txn->card, device->txn and txn->device) and this Savanna
+   GSQL build rejects the <-() reverse-hop syntax, so directed edges would
+   strand half the queries. Time order comes from Transaction.ts, not edge
+   direction.
+*/
+CREATE GRAPH FraudGraph ()
+
+USE GRAPH FraudGraph
+
+CREATE VERTEX Customer(PRIMARY_ID customer_id STRING, customer_id STRING, n_cards UINT, first_seen DATETIME, last_seen DATETIME) WITH STATS="OUTDEGREE_BY_EDGETYPE"
+CREATE VERTEX Card(PRIMARY_ID card_id STRING, card_id STRING, customer_id STRING, card4 STRING, card6 STRING, product_mix STRING) WITH STATS="OUTDEGREE_BY_EDGETYPE"
+CREATE VERTEX Transaction(PRIMARY_ID txn_id STRING, txn_id STRING, amt DOUBLE, ts DATETIME, channel STRING, product_cd STRING, addr1 STRING, addr2 STRING, risk_score DOUBLE, card_id STRING) WITH STATS="OUTDEGREE_BY_EDGETYPE"
+CREATE VERTEX DeviceProfile(PRIMARY_ID device_id STRING, device_id STRING, device_info STRING, os STRING, browser STRING, screen STRING, is_new_acct STRING) WITH STATS="OUTDEGREE_BY_EDGETYPE"
+CREATE VERTEX EmailDomain(PRIMARY_ID domain STRING, domain STRING) WITH STATS="OUTDEGREE_BY_EDGETYPE"
+CREATE VERTEX BillingRegion(PRIMARY_ID region STRING, region STRING) WITH STATS="OUTDEGREE_BY_EDGETYPE"
+CREATE VERTEX ClosedCase(PRIMARY_ID case_id STRING, case_id STRING, outcome STRING, pattern STRING, exposure DOUBLE, n_txns UINT, analyst_notes STRING, embedding LIST<DOUBLE>) WITH STATS="OUTDEGREE_BY_EDGETYPE"
+CREATE VERTEX InvestigationCase(PRIMARY_ID case_id STRING, case_id STRING, verdict STRING, pattern STRING, fraud_prob DOUBLE, exposure DOUBLE, status STRING, summary STRING, created_at DATETIME) WITH STATS="OUTDEGREE_BY_EDGETYPE"
+CREATE VERTEX PolicyDoc(PRIMARY_ID doc_id STRING, doc_id STRING, section STRING, text STRING, embedding LIST<DOUBLE>)
+
+CREATE UNDIRECTED EDGE OWNS (FROM Customer, TO Card)
+CREATE UNDIRECTED EDGE MADE (FROM Card, TO Transaction)
+CREATE UNDIRECTED EDGE FROM_DEVICE (FROM Transaction, TO DeviceProfile)
+CREATE UNDIRECTED EDGE PURCHASER_EMAIL (FROM Transaction, TO EmailDomain)
+CREATE UNDIRECTED EDGE BILLED_IN (FROM Transaction, TO BillingRegion)
+CREATE UNDIRECTED EDGE NEXT (FROM Transaction, TO Transaction)
+CREATE UNDIRECTED EDGE INVOLVES (FROM ClosedCase, TO Transaction)
+CREATE UNDIRECTED EDGE ON_CARD (FROM ClosedCase, TO Card)
+CREATE UNDIRECTED EDGE CONNECTED_TO (FROM ClosedCase, TO Card)
+CREATE UNDIRECTED EDGE CASE_INVOLVES (FROM InvestigationCase, TO Transaction)
+CREATE UNDIRECTED EDGE CASE_ON_CARD (FROM InvestigationCase, TO Card)
+CREATE UNDIRECTED EDGE CASE_CONNECTED (FROM InvestigationCase, TO Card)
+CREATE UNDIRECTED EDGE CASE_DEVICE (FROM InvestigationCase, TO DeviceProfile)

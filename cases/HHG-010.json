@@ -1,0 +1,388 @@
+{
+  "case_id": "HHG-010",
+  "case": {
+    "status": "closed_fraud",
+    "verdict": "fraud",
+    "fraud_probability": 0.97,
+    "pattern": "card_not_present_fraud",
+    "pattern_description": "",
+    "affected_txn_ids": [
+      "3506725"
+    ],
+    "first_suspicious_txn_id": "3506725",
+    "connected_card_ids": [
+      "C00094-K4",
+      "C00288-K1",
+      "C00416-K1",
+      "C00731-K1",
+      "C00854-K2",
+      "C00889-K2",
+      "C01155-K2",
+      "C01377-K1",
+      "C01755-K2"
+    ],
+    "connected_device_profiles": [
+      "Windows | Windows 10 | edge 16.0 | 1366x768"
+    ],
+    "exposure_usd": 1000.03,
+    "evidence": [
+      {
+        "claim": "Alert fired by risk_score on txn 3506725 ($1000.03, online, risk 0.90) on C10434-K1",
+        "source": "graph",
+        "ref": "query:card_window(card_id=C10434-K1,hours=72)",
+        "entity_ids": [
+          "3506725",
+          "C10434-K1"
+        ]
+      },
+      {
+        "claim": "Live TigerGraph graph reachable via MCP; offline indexes mirror the installed GSQL queries",
+        "source": "graph",
+        "ref": "mcp:tigergraph__list_graphs",
+        "entity_ids": [
+          "C10434-K1"
+        ]
+      },
+      {
+        "claim": "Flagged txn from device profile marked New for this account (Windows | Windows 10 | edge 16.0 | 1366x768)",
+        "source": "graph",
+        "ref": "query:device_neighbors(device_id=Windows | Windows 10 | edge 16.0 | 1366x768)",
+        "entity_ids": [
+          "3506725"
+        ]
+      },
+      {
+        "claim": "Device profile shared across 43 cards (C00416-K1, C00854-K2, C01155-K2, C01377-K1) in window \u2014 possible ring (R6)",
+        "source": "graph",
+        "ref": "query:device_neighbors",
+        "entity_ids": [
+          "3004742",
+          "3016124",
+          "3012832",
+          "3012901",
+          "3001244",
+          "3025812",
+          "C00416-K1",
+          "C00854-K2",
+          "C01155-K2",
+          "C01377-K1"
+        ]
+      },
+      {
+        "claim": "Email domain anonymous.com (P_emaildomain) fans out to 43 cards in 2-week window (R6)",
+        "source": "graph",
+        "ref": "query:email_fanout",
+        "entity_ids": [
+          "3467822",
+          "3467826",
+          "3467837",
+          "3467862",
+          "3467868",
+          "3467913"
+        ]
+      },
+      {
+        "claim": "Email domain anonymous.com (R_emaildomain) fans out to 43 cards in 2-week window (R6)",
+        "source": "graph",
+        "ref": "query:email_fanout",
+        "entity_ids": [
+          "3467822",
+          "3467826",
+          "3467837",
+          "3467862",
+          "3467868",
+          "3467913"
+        ]
+      },
+      {
+        "claim": "Cardholder response assumed: Customer states they did not make this purchase and still has the card",
+        "source": "customer",
+        "ref": "evidence_request:1",
+        "entity_ids": []
+      }
+    ],
+    "similar_prior_cases": [
+      "CC-1208",
+      "CC-1758",
+      "CC-1890",
+      "CC-2449",
+      "CC-2485"
+    ],
+    "summary": "Fraud (card_not_present_fraud) with exposure $1,000.03. Alert fired by risk_score on txn 3506725 ($1000.03, online, risk 0.90) on C10434-K1. Live TigerGraph graph reachable via MCP; offline indexes mirror the installed GSQL queries. Flagged txn from device profile marked New for this account (Windows | Windows 10 | edge 16.0 | 1366x768).",
+    "written_to_graph": true,
+    "graph_case_id": "CASE-HHG-010",
+    "trigger_type": "risk_score",
+    "card_id": "C10434-K1",
+    "customer_id": "C10434",
+    "flagged_txn_id": "3506725",
+    "initial_probability": 0.65,
+    "policy_trace": [
+      {
+        "policy": "R1",
+        "stages": [
+          "initial"
+        ],
+        "actions": [
+          "VERIFY_WITH_CUSTOMER"
+        ]
+      },
+      {
+        "policy": "R2",
+        "stages": [
+          "final"
+        ],
+        "actions": [
+          "BLOCK_CARD",
+          "CREATE_CASE",
+          "FILE_REPORT"
+        ]
+      },
+      {
+        "policy": "R4",
+        "stages": [
+          "initial"
+        ],
+        "actions": [
+          "MONITOR_CARD"
+        ]
+      },
+      {
+        "policy": "R6",
+        "stages": [
+          "final"
+        ],
+        "actions": [
+          "MONITOR_CONNECTED_CARDS"
+        ]
+      }
+    ],
+    "graph_snapshot": {
+      "card_id": "C10434-K1",
+      "flagged_txn_id": "3506725",
+      "nodes": [
+        {
+          "id": "CASE-HHG-010",
+          "kind": "case",
+          "label": "HHG-010",
+          "detail": "fraud \u00b7 card not present fraud"
+        },
+        {
+          "id": "C10434-K1",
+          "kind": "card",
+          "label": "C10434-K1",
+          "detail": "risk_score \u00b7 36 txns in card history"
+        },
+        {
+          "id": "3506725",
+          "kind": "txn",
+          "label": "txn 3506725",
+          "detail": "$1000.03 \u00b7 online \u00b7 risk 0.90 \u00b7 2016-12-02",
+          "flagged": true,
+          "in_scope": true,
+          "first": true,
+          "amt": 1000.03,
+          "ts": "2016-12-02 15:18",
+          "channel": "online"
+        },
+        {
+          "id": "C00094-K4",
+          "kind": "card",
+          "label": "C00094-K4",
+          "detail": "shared origin: shared device profile Windows | Windows 10 | edge 16.0 | 136"
+        },
+        {
+          "id": "C00288-K1",
+          "kind": "card",
+          "label": "C00288-K1",
+          "detail": "shared origin: shared device profile Windows | Windows 10 | edge 16.0 | 136"
+        },
+        {
+          "id": "C00416-K1",
+          "kind": "card",
+          "label": "C00416-K1",
+          "detail": "shared origin: shared device profile Windows | Windows 10 | edge 16.0 | 136"
+        },
+        {
+          "id": "C00731-K1",
+          "kind": "card",
+          "label": "C00731-K1",
+          "detail": "shared origin: shared device profile Windows | Windows 10 | edge 16.0 | 136"
+        },
+        {
+          "id": "C00854-K2",
+          "kind": "card",
+          "label": "C00854-K2",
+          "detail": "shared origin: shared device profile Windows | Windows 10 | edge 16.0 | 136"
+        },
+        {
+          "id": "Windows | Windows 10 | edge 16.0 | 1366x768",
+          "kind": "device",
+          "label": "Windows | Windows 10 | edge 16.0 | 1366x76",
+          "detail": "shared device profile Windows | Windows 10 | edge 16.0 | 1366x768"
+        },
+        {
+          "id": "CC-1208",
+          "kind": "prior",
+          "label": "CC-1208",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-1758",
+          "kind": "prior",
+          "label": "CC-1758",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-1890",
+          "kind": "prior",
+          "label": "CC-1890",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-2449",
+          "kind": "prior",
+          "label": "CC-2449",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-2485",
+          "kind": "prior",
+          "label": "CC-2485",
+          "detail": "similar closed case"
+        }
+      ],
+      "edges": [
+        {
+          "from": "CASE-HHG-010",
+          "to": "C10434-K1",
+          "label": "investigates"
+        },
+        {
+          "from": "C10434-K1",
+          "to": "3506725",
+          "label": "flagged"
+        },
+        {
+          "from": "C10434-K1",
+          "to": "C00094-K4",
+          "label": "shared origin"
+        },
+        {
+          "from": "C10434-K1",
+          "to": "C00288-K1",
+          "label": "shared origin"
+        },
+        {
+          "from": "C10434-K1",
+          "to": "C00416-K1",
+          "label": "shared origin"
+        },
+        {
+          "from": "C10434-K1",
+          "to": "C00731-K1",
+          "label": "shared origin"
+        },
+        {
+          "from": "C10434-K1",
+          "to": "C00854-K2",
+          "label": "shared origin"
+        },
+        {
+          "from": "C10434-K1",
+          "to": "Windows | Windows 10 | edge 16.0 | 1366x768",
+          "label": "uses"
+        },
+        {
+          "from": "CASE-HHG-010",
+          "to": "CC-1208",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-010",
+          "to": "CC-1758",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-010",
+          "to": "CC-1890",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-010",
+          "to": "CC-2449",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-010",
+          "to": "CC-2485",
+          "label": "similar"
+        }
+      ]
+    }
+  },
+  "evidence_requests": [
+    {
+      "type": "customer_validation",
+      "asked_after_step": 7,
+      "assumed_response": "Customer states they did not make this purchase and still has the card"
+    }
+  ],
+  "next_best_actions": {
+    "initial": [
+      {
+        "action": "VERIFY_WITH_CUSTOMER",
+        "route": "auto",
+        "reason": "R1: uncertain, verify"
+      },
+      {
+        "action": "MONITOR_CARD",
+        "route": "auto",
+        "reason": "R4"
+      }
+    ],
+    "final": [
+      {
+        "action": "BLOCK_CARD",
+        "route": "L1",
+        "reason": "R2: customer denied; exposure $1,000.03"
+      },
+      {
+        "action": "CREATE_CASE",
+        "route": "auto",
+        "reason": "R2"
+      },
+      {
+        "action": "FILE_REPORT",
+        "route": "L2",
+        "reason": "R2: exposure>$1000 or shared-origin link"
+      },
+      {
+        "action": "MONITOR_CONNECTED_CARDS",
+        "route": "auto",
+        "reason": "R6: shared device profile Windows | Windows 10 | edge 16.0 | 1366x768"
+      }
+    ],
+    "what_changed": "Assumed customer_validation response ('Customer states they did not make this purchase and still has the card') moved probability 0.65->0.97; actions updated per policy."
+  },
+  "sar": {
+    "file": true,
+    "reason": "R2/R6/R9: confirmed fraud with exposure>$1000; shared origin (shared device profile Windows | Windows 10 | edge 16.0 | 1366x768)",
+    "narrative": "Card C10434-K1 (customer C10434) used for 1 linked transactions totaling $1,000.03, including flagged txn 3506725 ($1000.03) Subjects C10434, C10434-K1, C00094-K4, C00288-K1, C00416-K1. Activity dates 2016-12-02 to 2016-12-02 totaling $1,000.03. Location/channel: online channel, billing region 469.0. Method: card not present fraud via online channel from New device. Sequence + customer denial + shared origin shared device profile Windows | Windows 10 | edge 16.0 | 1366x768 inconsistent with legitimate use; risk score was only the trigger, evidence confirms.",
+    "subjects": [
+      "C10434",
+      "C10434-K1",
+      "C00094-K4",
+      "C00288-K1",
+      "C00416-K1"
+    ],
+    "total_amount_usd": 1000.03,
+    "activity_dates": [
+      "2016-12-02",
+      "2016-12-02"
+    ]
+  },
+  "stop_reason": "Probability 0.97 with 7 independent evidence items \u2014 defensible stop (policy 6).",
+  "tool_calls": 11,
+  "tokens": 3300,
+  "latency_s": 12.1
+}

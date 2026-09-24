@@ -1,0 +1,358 @@
+{
+  "case_id": "HHG-016",
+  "case": {
+    "status": "closed_fraud",
+    "verdict": "fraud",
+    "fraud_probability": 0.95,
+    "pattern": "card_not_present_fraud",
+    "pattern_description": "",
+    "affected_txn_ids": [
+      "3534820"
+    ],
+    "first_suspicious_txn_id": "3534820",
+    "connected_card_ids": [
+      "C01154-K1",
+      "C01525-K2",
+      "C01659-K1",
+      "C02266-K2",
+      "C03026-K1"
+    ],
+    "connected_device_profiles": [
+      "Windows |  | edge 16.0 | "
+    ],
+    "exposure_usd": 59.67,
+    "evidence": [
+      {
+        "claim": "Alert fired by customer_report on txn 3534820 ($59.67, online, risk 0.37) on C09988-K1",
+        "source": "graph",
+        "ref": "query:card_window(card_id=C09988-K1,hours=72)",
+        "entity_ids": [
+          "3534820",
+          "C09988-K1"
+        ]
+      },
+      {
+        "claim": "Live TigerGraph graph reachable via MCP; offline indexes mirror the installed GSQL queries",
+        "source": "graph",
+        "ref": "mcp:tigergraph__list_graphs",
+        "entity_ids": [
+          "C09988-K1"
+        ]
+      },
+      {
+        "claim": "Flagged txn from device profile marked New for this account (Windows |  | edge 16.0 | )",
+        "source": "graph",
+        "ref": "query:device_neighbors(device_id=Windows |  | edge 16.0 | )",
+        "entity_ids": [
+          "3534820"
+        ]
+      },
+      {
+        "claim": "Device profile shared across 30 cards (C01154-K1, C01525-K2, C01659-K1, C02266-K2) in window \u2014 possible ring (R6)",
+        "source": "graph",
+        "ref": "query:device_neighbors",
+        "entity_ids": [
+          "3006080",
+          "3022740",
+          "3019866",
+          "3018576",
+          "3022731",
+          "3024530",
+          "C01154-K1",
+          "C01525-K2",
+          "C01659-K1",
+          "C02266-K2"
+        ]
+      },
+      {
+        "claim": "Cardholder disputes txn 3534820 ('never made this purchase')",
+        "source": "customer",
+        "ref": "trigger:customer_report",
+        "entity_ids": [
+          "3534820"
+        ]
+      },
+      {
+        "claim": "Cardholder response assumed: Customer states they did not make this purchase and still has the card",
+        "source": "customer",
+        "ref": "evidence_request:1",
+        "entity_ids": []
+      }
+    ],
+    "similar_prior_cases": [
+      "CC-1208",
+      "CC-1758",
+      "CC-1890",
+      "CC-2449",
+      "CC-2485"
+    ],
+    "summary": "Fraud (card_not_present_fraud) with exposure $59.67. Alert fired by customer_report on txn 3534820 ($59.67, online, risk 0.37) on C09988-K1. Live TigerGraph graph reachable via MCP; offline indexes mirror the installed GSQL queries. Flagged txn from device profile marked New for this account (Windows | | edge 16.0 | ).",
+    "written_to_graph": true,
+    "graph_case_id": "CASE-HHG-016",
+    "trigger_type": "customer_report",
+    "card_id": "C09988-K1",
+    "customer_id": "C09988",
+    "flagged_txn_id": "3534820",
+    "initial_probability": 0.95,
+    "policy_trace": [
+      {
+        "policy": "R1",
+        "stages": [
+          "initial"
+        ],
+        "actions": [
+          "DECLINE_TRANSACTION",
+          "VERIFY_WITH_CUSTOMER"
+        ]
+      },
+      {
+        "policy": "R2",
+        "stages": [
+          "final"
+        ],
+        "actions": [
+          "BLOCK_CARD",
+          "CREATE_CASE",
+          "FILE_REPORT"
+        ]
+      },
+      {
+        "policy": "R6",
+        "stages": [
+          "final"
+        ],
+        "actions": [
+          "MONITOR_CONNECTED_CARDS"
+        ]
+      }
+    ],
+    "graph_snapshot": {
+      "card_id": "C09988-K1",
+      "flagged_txn_id": "3534820",
+      "nodes": [
+        {
+          "id": "CASE-HHG-016",
+          "kind": "case",
+          "label": "HHG-016",
+          "detail": "fraud \u00b7 card not present fraud"
+        },
+        {
+          "id": "C09988-K1",
+          "kind": "card",
+          "label": "C09988-K1",
+          "detail": "customer_report \u00b7 61 txns in card history"
+        },
+        {
+          "id": "3534820",
+          "kind": "txn",
+          "label": "txn 3534820",
+          "detail": "$59.67 \u00b7 online \u00b7 risk 0.37 \u00b7 2016-12-11",
+          "flagged": true,
+          "in_scope": true,
+          "first": true,
+          "amt": 59.67,
+          "ts": "2016-12-11 22:39",
+          "channel": "online"
+        },
+        {
+          "id": "C01154-K1",
+          "kind": "card",
+          "label": "C01154-K1",
+          "detail": "shared origin: shared device profile Windows |  | edge 16.0 | "
+        },
+        {
+          "id": "C01525-K2",
+          "kind": "card",
+          "label": "C01525-K2",
+          "detail": "shared origin: shared device profile Windows |  | edge 16.0 | "
+        },
+        {
+          "id": "C01659-K1",
+          "kind": "card",
+          "label": "C01659-K1",
+          "detail": "shared origin: shared device profile Windows |  | edge 16.0 | "
+        },
+        {
+          "id": "C02266-K2",
+          "kind": "card",
+          "label": "C02266-K2",
+          "detail": "shared origin: shared device profile Windows |  | edge 16.0 | "
+        },
+        {
+          "id": "C03026-K1",
+          "kind": "card",
+          "label": "C03026-K1",
+          "detail": "shared origin: shared device profile Windows |  | edge 16.0 | "
+        },
+        {
+          "id": "Windows |  | edge 16.0 | ",
+          "kind": "device",
+          "label": "Windows |  | edge 16.0 | ",
+          "detail": "shared device profile Windows |  | edge 16.0 | "
+        },
+        {
+          "id": "CC-1208",
+          "kind": "prior",
+          "label": "CC-1208",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-1758",
+          "kind": "prior",
+          "label": "CC-1758",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-1890",
+          "kind": "prior",
+          "label": "CC-1890",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-2449",
+          "kind": "prior",
+          "label": "CC-2449",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-2485",
+          "kind": "prior",
+          "label": "CC-2485",
+          "detail": "similar closed case"
+        }
+      ],
+      "edges": [
+        {
+          "from": "CASE-HHG-016",
+          "to": "C09988-K1",
+          "label": "investigates"
+        },
+        {
+          "from": "C09988-K1",
+          "to": "3534820",
+          "label": "flagged"
+        },
+        {
+          "from": "C09988-K1",
+          "to": "C01154-K1",
+          "label": "shared origin"
+        },
+        {
+          "from": "C09988-K1",
+          "to": "C01525-K2",
+          "label": "shared origin"
+        },
+        {
+          "from": "C09988-K1",
+          "to": "C01659-K1",
+          "label": "shared origin"
+        },
+        {
+          "from": "C09988-K1",
+          "to": "C02266-K2",
+          "label": "shared origin"
+        },
+        {
+          "from": "C09988-K1",
+          "to": "C03026-K1",
+          "label": "shared origin"
+        },
+        {
+          "from": "C09988-K1",
+          "to": "Windows |  | edge 16.0 | ",
+          "label": "uses"
+        },
+        {
+          "from": "CASE-HHG-016",
+          "to": "CC-1208",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-016",
+          "to": "CC-1758",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-016",
+          "to": "CC-1890",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-016",
+          "to": "CC-2449",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-016",
+          "to": "CC-2485",
+          "label": "similar"
+        }
+      ]
+    }
+  },
+  "evidence_requests": [
+    {
+      "type": "customer_validation",
+      "asked_after_step": 6,
+      "assumed_response": "Customer states they did not make this purchase and still has the card"
+    }
+  ],
+  "next_best_actions": {
+    "initial": [
+      {
+        "action": "DECLINE_TRANSACTION",
+        "route": "L1",
+        "reason": "R1 passed: corroborated CNP, decline pending auth"
+      },
+      {
+        "action": "VERIFY_WITH_CUSTOMER",
+        "route": "auto",
+        "reason": "R1: confirm with cardholder"
+      }
+    ],
+    "final": [
+      {
+        "action": "BLOCK_CARD",
+        "route": "L1",
+        "reason": "R2: customer denied; exposure $59.67"
+      },
+      {
+        "action": "CREATE_CASE",
+        "route": "auto",
+        "reason": "R2"
+      },
+      {
+        "action": "FILE_REPORT",
+        "route": "L2",
+        "reason": "R2: exposure>$1000 or shared-origin link"
+      },
+      {
+        "action": "MONITOR_CONNECTED_CARDS",
+        "route": "auto",
+        "reason": "R6: shared device profile Windows |  | edge 16.0 | "
+      }
+    ],
+    "what_changed": "Assumed customer_validation response ('Customer states they did not make this purchase and still has the card') moved probability 0.95->0.95; actions updated per policy."
+  },
+  "sar": {
+    "file": true,
+    "reason": "R2/R6/R9: confirmed fraud with shared origin (shared device profile Windows |  | edge 16.0 | )",
+    "narrative": "The card C09988-K1, issued to customer C09988, was used for two linked transactions on 2016-12-11 that total $59.67. One of those transactions, transaction number 3534820, was flagged for suspicious activity and also totaled $59.67. Both transactions were conducted online through the bank's web channel and the billing region was recorded as the United States. The card was used in a card not present scenario from a new device that was not previously associated with the customer. Device profiling shows the operating system was Windows and the browser was.",
+    "subjects": [
+      "C09988",
+      "C09988-K1",
+      "C01154-K1",
+      "C01525-K2",
+      "C01659-K1"
+    ],
+    "total_amount_usd": 59.67,
+    "activity_dates": [
+      "2016-12-11",
+      "2016-12-11"
+    ]
+  },
+  "stop_reason": "Probability 0.95 with 6 independent evidence items \u2014 defensible stop (policy 6).",
+  "tool_calls": 11,
+  "tokens": 3000,
+  "latency_s": 8.1
+}

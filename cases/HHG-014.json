@@ -1,0 +1,347 @@
+{
+  "case_id": "HHG-014",
+  "case": {
+    "status": "escalated",
+    "verdict": "uncertain",
+    "fraud_probability": 0.48,
+    "pattern": "undocumented",
+    "pattern_description": "Coordinated cross-card abuse centered on shared device profile SM-G935F Build/NRD90M | Android 7.0 | chrome 62.0 for androi: 1 linked transactions ($74.96) across 6 cards matching no documented pattern; found via device/email fan-out from the flagged transaction.",
+    "affected_txn_ids": [
+      "3478561"
+    ],
+    "first_suspicious_txn_id": "3478561",
+    "connected_card_ids": [
+      "C00255-K1",
+      "C01935-K1",
+      "C03528-K1",
+      "C03551-K2",
+      "C03744-K1"
+    ],
+    "connected_device_profiles": [
+      "SM-G935F Build/NRD90M | Android 7.0 | chrome 62.0 for android | 1920x1080"
+    ],
+    "exposure_usd": 74.96,
+    "evidence": [
+      {
+        "claim": "Alert fired by analyst_request on txn 3478561 ($74.96, online, risk 0.05) on C13487-K1",
+        "source": "graph",
+        "ref": "query:card_window(card_id=C13487-K1,hours=72)",
+        "entity_ids": [
+          "3478561",
+          "C13487-K1"
+        ]
+      },
+      {
+        "claim": "Live TigerGraph graph reachable via MCP; offline indexes mirror the installed GSQL queries",
+        "source": "graph",
+        "ref": "mcp:tigergraph__list_graphs",
+        "entity_ids": [
+          "C13487-K1"
+        ]
+      },
+      {
+        "claim": "Flagged txn from device profile marked New for this account (SM-G935F Build/NRD90M | Android 7.0 | chrome 62.0 for android | 1920x1080)",
+        "source": "graph",
+        "ref": "query:device_neighbors(device_id=SM-G935F Build/NRD90M | Android 7.0 | chrome 62.0 for android | 1920x1080)",
+        "entity_ids": [
+          "3478561"
+        ]
+      },
+      {
+        "claim": "Device profile shared across 23 cards (C00255-K1, C01935-K1, C03528-K1, C03551-K2) in window \u2014 possible ring (R6)",
+        "source": "graph",
+        "ref": "query:device_neighbors",
+        "entity_ids": [
+          "3202391",
+          "3203266",
+          "3220181",
+          "3186106",
+          "3224927",
+          "3193853",
+          "C00255-K1",
+          "C01935-K1",
+          "C03528-K1",
+          "C03551-K2"
+        ]
+      },
+      {
+        "claim": "Analyst confirms shared origin (shared device profile SM-G935F Build/NRD90M | Android 7.0 | chrome 62.0 for androi): Analyst confirms shared device profile SM-G935F Build/NRD90M | Android 7.0 | chrome 62.0 for androi appears on multiple compromised cards this window",
+        "source": "external",
+        "ref": "evidence_request:1",
+        "entity_ids": [
+          "C00255-K1",
+          "C01935-K1",
+          "C03528-K1",
+          "C03551-K2",
+          "C03744-K1"
+        ]
+      }
+    ],
+    "similar_prior_cases": [
+      "CC-2649",
+      "CC-2971",
+      "CC-2985",
+      "CC-3035",
+      "CC-0334"
+    ],
+    "summary": "Uncertain (undocumented) with exposure $74.96. Alert fired by analyst_request on txn 3478561 ($74.96, online, risk 0.05) on C13487-K1. Live TigerGraph graph reachable via MCP; offline indexes mirror the installed GSQL queries. Flagged txn from device profile marked New for this account (SM-G935F Build/NRD90M | Android 7.0 | chrome 62.0 for android | 1920x1080).",
+    "written_to_graph": true,
+    "graph_case_id": "CASE-HHG-014",
+    "trigger_type": "analyst_request",
+    "card_id": "C13487-K1",
+    "customer_id": "C13487",
+    "flagged_txn_id": "3478561",
+    "initial_probability": 0.48,
+    "policy_trace": [
+      {
+        "policy": "R6",
+        "stages": [
+          "final"
+        ],
+        "actions": [
+          "MONITOR_CONNECTED_CARDS"
+        ]
+      },
+      {
+        "policy": "R9",
+        "stages": [
+          "final",
+          "initial"
+        ],
+        "actions": [
+          "CREATE_CASE",
+          "ESCALATE_TO_ANALYST",
+          "MONITOR_CARD"
+        ]
+      },
+      {
+        "policy": "3a",
+        "stages": [
+          "final"
+        ],
+        "actions": [
+          "CREATE_CASE"
+        ]
+      }
+    ],
+    "graph_snapshot": {
+      "card_id": "C13487-K1",
+      "flagged_txn_id": "3478561",
+      "nodes": [
+        {
+          "id": "CASE-HHG-014",
+          "kind": "case",
+          "label": "HHG-014",
+          "detail": "uncertain \u00b7 undocumented"
+        },
+        {
+          "id": "C13487-K1",
+          "kind": "card",
+          "label": "C13487-K1",
+          "detail": "analyst_request \u00b7 85 txns in card history"
+        },
+        {
+          "id": "3478561",
+          "kind": "txn",
+          "label": "txn 3478561",
+          "detail": "$74.96 \u00b7 online \u00b7 risk 0.05 \u00b7 2016-11-22",
+          "flagged": true,
+          "in_scope": true,
+          "first": true,
+          "amt": 74.96,
+          "ts": "2016-11-22 16:11",
+          "channel": "online"
+        },
+        {
+          "id": "C00255-K1",
+          "kind": "card",
+          "label": "C00255-K1",
+          "detail": "shared origin: shared device profile SM-G935F Build/NRD90M | Android 7.0 | "
+        },
+        {
+          "id": "C01935-K1",
+          "kind": "card",
+          "label": "C01935-K1",
+          "detail": "shared origin: shared device profile SM-G935F Build/NRD90M | Android 7.0 | "
+        },
+        {
+          "id": "C03528-K1",
+          "kind": "card",
+          "label": "C03528-K1",
+          "detail": "shared origin: shared device profile SM-G935F Build/NRD90M | Android 7.0 | "
+        },
+        {
+          "id": "C03551-K2",
+          "kind": "card",
+          "label": "C03551-K2",
+          "detail": "shared origin: shared device profile SM-G935F Build/NRD90M | Android 7.0 | "
+        },
+        {
+          "id": "C03744-K1",
+          "kind": "card",
+          "label": "C03744-K1",
+          "detail": "shared origin: shared device profile SM-G935F Build/NRD90M | Android 7.0 | "
+        },
+        {
+          "id": "SM-G935F Build/NRD90M | Android 7.0 | chrome 62.0 for android | 1920x1080",
+          "kind": "device",
+          "label": "SM-G935F Build/NRD90M | Android 7.0 | chro",
+          "detail": "shared device profile SM-G935F Build/NRD90M | Android 7.0 | chrome 62.0 for androi"
+        },
+        {
+          "id": "CC-2649",
+          "kind": "prior",
+          "label": "CC-2649",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-2971",
+          "kind": "prior",
+          "label": "CC-2971",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-2985",
+          "kind": "prior",
+          "label": "CC-2985",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-3035",
+          "kind": "prior",
+          "label": "CC-3035",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-0334",
+          "kind": "prior",
+          "label": "CC-0334",
+          "detail": "similar closed case"
+        }
+      ],
+      "edges": [
+        {
+          "from": "CASE-HHG-014",
+          "to": "C13487-K1",
+          "label": "investigates"
+        },
+        {
+          "from": "C13487-K1",
+          "to": "3478561",
+          "label": "flagged"
+        },
+        {
+          "from": "C13487-K1",
+          "to": "C00255-K1",
+          "label": "shared origin"
+        },
+        {
+          "from": "C13487-K1",
+          "to": "C01935-K1",
+          "label": "shared origin"
+        },
+        {
+          "from": "C13487-K1",
+          "to": "C03528-K1",
+          "label": "shared origin"
+        },
+        {
+          "from": "C13487-K1",
+          "to": "C03551-K2",
+          "label": "shared origin"
+        },
+        {
+          "from": "C13487-K1",
+          "to": "C03744-K1",
+          "label": "shared origin"
+        },
+        {
+          "from": "C13487-K1",
+          "to": "SM-G935F Build/NRD90M | Android 7.0 | chrome 62.0 for android | 1920x1080",
+          "label": "uses"
+        },
+        {
+          "from": "CASE-HHG-014",
+          "to": "CC-2649",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-014",
+          "to": "CC-2971",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-014",
+          "to": "CC-2985",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-014",
+          "to": "CC-3035",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-014",
+          "to": "CC-0334",
+          "label": "similar"
+        }
+      ]
+    }
+  },
+  "evidence_requests": [
+    {
+      "type": "analyst_info",
+      "asked_after_step": 5,
+      "assumed_response": "Analyst confirms shared device profile SM-G935F Build/NRD90M | Android 7.0 | chrome 62.0 for androi appears on multiple compromised cards this window"
+    }
+  ],
+  "next_best_actions": {
+    "initial": [
+      {
+        "action": "CREATE_CASE",
+        "route": "auto",
+        "reason": "R9"
+      },
+      {
+        "action": "ESCALATE_TO_ANALYST",
+        "route": "auto",
+        "reason": "R9"
+      },
+      {
+        "action": "MONITOR_CARD",
+        "route": "auto",
+        "reason": "R9 watch"
+      }
+    ],
+    "final": [
+      {
+        "action": "CREATE_CASE",
+        "route": "auto",
+        "reason": "3a: prob>=0.30, open case"
+      },
+      {
+        "action": "MONITOR_CONNECTED_CARDS",
+        "route": "auto",
+        "reason": "R6: shared device profile SM-G935F Build/NRD90M | Android 7.0 | chrome 62.0 for androi"
+      },
+      {
+        "action": "ESCALATE_TO_ANALYST",
+        "route": "auto",
+        "reason": "R9"
+      }
+    ],
+    "what_changed": "Assumed analyst_info response ('Analyst confirms shared device profile SM-G935F Build/NRD90M | Android 7.0 | chr') moved probability 0.48->0.48; actions updated per policy."
+  },
+  "sar": {
+    "file": false,
+    "reason": "No report: verdict=uncertain, exposure=$74.96, shared origin (shared device profile SM-G935F Build/NRD90M | Android 7.0 | chrome 62.0 for androi) recorded but unconfirmed (3a)",
+    "narrative": "",
+    "subjects": [],
+    "total_amount_usd": 0,
+    "activity_dates": []
+  },
+  "stop_reason": "Evidence response settled verdict at 0.48; connected cards protected.",
+  "tool_calls": 11,
+  "tokens": 2700,
+  "latency_s": 7.9
+}

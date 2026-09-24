@@ -1,0 +1,437 @@
+{
+  "case_id": "HHG-018",
+  "case": {
+    "status": "closed_fraud",
+    "verdict": "fraud",
+    "fraud_probability": 0.62,
+    "pattern": "card_not_present_fraud",
+    "pattern_description": "",
+    "affected_txn_ids": [
+      "3487659",
+      "3488570",
+      "3489428",
+      "3489904",
+      "3491794",
+      "3491872",
+      "3492105",
+      "3492168",
+      "3493830",
+      "3494313",
+      "3495379",
+      "3495821",
+      "3491361"
+    ],
+    "first_suspicious_txn_id": "3487659",
+    "connected_card_ids": [],
+    "connected_device_profiles": [],
+    "exposure_usd": 769.01,
+    "evidence": [
+      {
+        "claim": "Alert fired by customer_report on txn 3491361 ($39.08, in_person, risk 0.48) on C02354-K2",
+        "source": "graph",
+        "ref": "query:card_window(card_id=C02354-K2,hours=72)",
+        "entity_ids": [
+          "3491361",
+          "C02354-K2"
+        ]
+      },
+      {
+        "claim": "Live TigerGraph graph reachable via MCP; offline indexes mirror the installed GSQL queries",
+        "source": "graph",
+        "ref": "mcp:tigergraph__list_graphs",
+        "entity_ids": [
+          "C02354-K2"
+        ]
+      },
+      {
+        "claim": "Burst of 12 online txns within 48h on this card (amounts ['$99.97', '$49.98', '$50.09', '$25.00'])",
+        "source": "graph",
+        "ref": "query:card_window(card_id=C02354-K2,hours=48)",
+        "entity_ids": [
+          "3487659",
+          "3488570",
+          "3489428",
+          "3489904",
+          "3491794",
+          "3491872",
+          "3492105",
+          "3492168",
+          "3493830",
+          "3494313",
+          "3495379",
+          "3495821"
+        ]
+      },
+      {
+        "claim": "Flagged amount+product matches cardholder's own recurring pattern (same merchant/amount monthly)",
+        "source": "graph",
+        "ref": "query:card_history_stats(card_id=C02354-K2)",
+        "entity_ids": [
+          "3491361"
+        ]
+      },
+      {
+        "claim": "Cardholder disputes txn 3491361 ('never made this purchase')",
+        "source": "customer",
+        "ref": "trigger:customer_report",
+        "entity_ids": [
+          "3491361"
+        ]
+      },
+      {
+        "claim": "Cardholder response assumed: Customer states they did not make this purchase and still has the card",
+        "source": "customer",
+        "ref": "evidence_request:1",
+        "entity_ids": []
+      }
+    ],
+    "similar_prior_cases": [
+      "CC-5558",
+      "CC-0001",
+      "CC-0007",
+      "CC-0012",
+      "CC-0014"
+    ],
+    "summary": "Fraud (card_not_present_fraud) with exposure $769.01. Alert fired by customer_report on txn 3491361 ($39.08, in_person, risk 0.48) on C02354-K2. Live TigerGraph graph reachable via MCP; offline indexes mirror the installed GSQL queries. Burst of 12 online txns within 48h on this card (amounts ['$99.97', '$49.98', '$50.09', '$25.00']).",
+    "written_to_graph": true,
+    "graph_case_id": "CASE-HHG-018",
+    "trigger_type": "customer_report",
+    "card_id": "C02354-K2",
+    "customer_id": "C02354",
+    "flagged_txn_id": "3491361",
+    "initial_probability": 0.62,
+    "policy_trace": [
+      {
+        "policy": "R1",
+        "stages": [
+          "initial"
+        ],
+        "actions": [
+          "VERIFY_WITH_CUSTOMER"
+        ]
+      },
+      {
+        "policy": "R2",
+        "stages": [
+          "final"
+        ],
+        "actions": [
+          "BLOCK_CARD",
+          "CREATE_CASE"
+        ]
+      },
+      {
+        "policy": "R4",
+        "stages": [
+          "initial"
+        ],
+        "actions": [
+          "MONITOR_CARD"
+        ]
+      }
+    ],
+    "graph_snapshot": {
+      "card_id": "C02354-K2",
+      "flagged_txn_id": "3491361",
+      "nodes": [
+        {
+          "id": "CASE-HHG-018",
+          "kind": "case",
+          "label": "HHG-018",
+          "detail": "fraud \u00b7 card not present fraud"
+        },
+        {
+          "id": "C02354-K2",
+          "kind": "card",
+          "label": "C02354-K2",
+          "detail": "customer_report \u00b7 7079 txns in card history"
+        },
+        {
+          "id": "3491361",
+          "kind": "txn",
+          "label": "txn 3491361",
+          "detail": "$39.08 \u00b7 in_person \u00b7 risk 0.48 \u00b7 2016-11-27",
+          "flagged": true,
+          "in_scope": true,
+          "first": false,
+          "amt": 39.08,
+          "ts": "2016-11-27 13:41",
+          "channel": "in_person"
+        },
+        {
+          "id": "3487659",
+          "kind": "txn",
+          "label": "txn 3487659",
+          "detail": "$99.97 \u00b7 online \u00b7 risk 0.02 \u00b7 2016-11-25",
+          "in_scope": true,
+          "first": true,
+          "amt": 99.97,
+          "ts": "2016-11-25 22:57",
+          "channel": "online"
+        },
+        {
+          "id": "3488570",
+          "kind": "txn",
+          "label": "txn 3488570",
+          "detail": "$49.98 \u00b7 online \u00b7 risk 0.10 \u00b7 2016-11-26",
+          "in_scope": true,
+          "first": false,
+          "amt": 49.98,
+          "ts": "2016-11-26 12:32",
+          "channel": "online"
+        },
+        {
+          "id": "3489428",
+          "kind": "txn",
+          "label": "txn 3489428",
+          "detail": "$50.09 \u00b7 online \u00b7 risk 0.06 \u00b7 2016-11-26",
+          "in_scope": true,
+          "first": false,
+          "amt": 50.09,
+          "ts": "2016-11-26 18:16",
+          "channel": "online"
+        },
+        {
+          "id": "3489904",
+          "kind": "txn",
+          "label": "txn 3489904",
+          "detail": "$25.00 \u00b7 online \u00b7 risk 0.06 \u00b7 2016-11-26",
+          "in_scope": true,
+          "first": false,
+          "amt": 25.0,
+          "ts": "2016-11-26 20:54",
+          "channel": "online"
+        },
+        {
+          "id": "3491794",
+          "kind": "txn",
+          "label": "txn 3491794",
+          "detail": "$50.00 \u00b7 online \u00b7 risk 0.16 \u00b7 2016-11-27",
+          "in_scope": true,
+          "first": false,
+          "amt": 50.0,
+          "ts": "2016-11-27 16:18",
+          "channel": "online"
+        },
+        {
+          "id": "3491872",
+          "kind": "txn",
+          "label": "txn 3491872",
+          "detail": "$49.94 \u00b7 online \u00b7 risk 0.28 \u00b7 2016-11-27",
+          "in_scope": true,
+          "first": false,
+          "amt": 49.94,
+          "ts": "2016-11-27 16:43",
+          "channel": "online"
+        },
+        {
+          "id": "3492105",
+          "kind": "txn",
+          "label": "txn 3492105",
+          "detail": "$74.95 \u00b7 online \u00b7 risk 0.17 \u00b7 2016-11-27",
+          "in_scope": true,
+          "first": false,
+          "amt": 74.95,
+          "ts": "2016-11-27 17:59",
+          "channel": "online"
+        },
+        {
+          "id": "3492168",
+          "kind": "txn",
+          "label": "txn 3492168",
+          "detail": "$30.00 \u00b7 online \u00b7 risk 0.14 \u00b7 2016-11-27",
+          "in_scope": true,
+          "first": false,
+          "amt": 30.0,
+          "ts": "2016-11-27 18:19",
+          "channel": "online"
+        },
+        {
+          "id": "3493830",
+          "kind": "txn",
+          "label": "txn 3493830",
+          "detail": "$100.08 \u00b7 online \u00b7 risk 0.57 \u00b7 2016-11-28",
+          "in_scope": true,
+          "first": false,
+          "amt": 100.08,
+          "ts": "2016-11-28 04:45",
+          "channel": "online"
+        },
+        {
+          "id": "3494313",
+          "kind": "txn",
+          "label": "txn 3494313",
+          "detail": "$50.03 \u00b7 online \u00b7 risk 0.28 \u00b7 2016-11-28",
+          "in_scope": true,
+          "first": false,
+          "amt": 50.03,
+          "ts": "2016-11-28 14:11",
+          "channel": "online"
+        },
+        {
+          "id": "CC-5558",
+          "kind": "prior",
+          "label": "CC-5558",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-0001",
+          "kind": "prior",
+          "label": "CC-0001",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-0007",
+          "kind": "prior",
+          "label": "CC-0007",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-0012",
+          "kind": "prior",
+          "label": "CC-0012",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-0014",
+          "kind": "prior",
+          "label": "CC-0014",
+          "detail": "similar closed case"
+        }
+      ],
+      "edges": [
+        {
+          "from": "CASE-HHG-018",
+          "to": "C02354-K2",
+          "label": "investigates"
+        },
+        {
+          "from": "C02354-K2",
+          "to": "3491361",
+          "label": "flagged"
+        },
+        {
+          "from": "C02354-K2",
+          "to": "3487659",
+          "label": "linked"
+        },
+        {
+          "from": "C02354-K2",
+          "to": "3488570",
+          "label": "linked"
+        },
+        {
+          "from": "C02354-K2",
+          "to": "3489428",
+          "label": "linked"
+        },
+        {
+          "from": "C02354-K2",
+          "to": "3489904",
+          "label": "linked"
+        },
+        {
+          "from": "C02354-K2",
+          "to": "3491794",
+          "label": "linked"
+        },
+        {
+          "from": "C02354-K2",
+          "to": "3491872",
+          "label": "linked"
+        },
+        {
+          "from": "C02354-K2",
+          "to": "3492105",
+          "label": "linked"
+        },
+        {
+          "from": "C02354-K2",
+          "to": "3492168",
+          "label": "linked"
+        },
+        {
+          "from": "C02354-K2",
+          "to": "3493830",
+          "label": "linked"
+        },
+        {
+          "from": "C02354-K2",
+          "to": "3494313",
+          "label": "linked"
+        },
+        {
+          "from": "CASE-HHG-018",
+          "to": "CC-5558",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-018",
+          "to": "CC-0001",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-018",
+          "to": "CC-0007",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-018",
+          "to": "CC-0012",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-018",
+          "to": "CC-0014",
+          "label": "similar"
+        }
+      ]
+    }
+  },
+  "evidence_requests": [
+    {
+      "type": "customer_validation",
+      "asked_after_step": 6,
+      "assumed_response": "Customer states they did not make this purchase and still has the card"
+    }
+  ],
+  "next_best_actions": {
+    "initial": [
+      {
+        "action": "VERIFY_WITH_CUSTOMER",
+        "route": "auto",
+        "reason": "R1: uncertain, verify"
+      },
+      {
+        "action": "MONITOR_CARD",
+        "route": "auto",
+        "reason": "R4"
+      }
+    ],
+    "final": [
+      {
+        "action": "BLOCK_CARD",
+        "route": "L1",
+        "reason": "R2: customer denied; exposure $769.01"
+      },
+      {
+        "action": "CREATE_CASE",
+        "route": "auto",
+        "reason": "R2"
+      }
+    ],
+    "what_changed": "Assumed customer_validation response ('Customer states they did not make this purchase and still has the card') moved probability 0.62->0.62; actions updated per policy."
+  },
+  "sar": {
+    "file": false,
+    "reason": "No report: verdict=fraud, exposure=$769.01, no shared-origin/coordinated trigger (3a)",
+    "narrative": "",
+    "subjects": [],
+    "total_amount_usd": 0,
+    "activity_dates": []
+  },
+  "stop_reason": "Denial settled verdict at 0.62; connected cards protected.",
+  "tool_calls": 10,
+  "tokens": 3000,
+  "latency_s": 6.4
+}

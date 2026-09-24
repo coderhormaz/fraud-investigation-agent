@@ -1,0 +1,372 @@
+{
+  "case_id": "HHG-004",
+  "case": {
+    "status": "closed_fraud",
+    "verdict": "fraud",
+    "fraud_probability": 0.97,
+    "pattern": "card_not_present_new_device",
+    "pattern_description": "",
+    "affected_txn_ids": [
+      "3580804",
+      "3583227",
+      "3583499",
+      "3583503",
+      "3584017",
+      "3585446",
+      "3585726",
+      "3587858"
+    ],
+    "first_suspicious_txn_id": "3580804",
+    "connected_card_ids": [],
+    "connected_device_profiles": [],
+    "exposure_usd": 384.43,
+    "evidence": [
+      {
+        "claim": "Alert fired by customer_report on txn 3583227 ($128.33, online, risk 0.34) on C08106-K1",
+        "source": "graph",
+        "ref": "query:card_window(card_id=C08106-K1,hours=72)",
+        "entity_ids": [
+          "3583227",
+          "C08106-K1"
+        ]
+      },
+      {
+        "claim": "Live TigerGraph graph reachable via MCP; offline indexes mirror the installed GSQL queries",
+        "source": "graph",
+        "ref": "mcp:tigergraph__list_graphs",
+        "entity_ids": [
+          "C08106-K1"
+        ]
+      },
+      {
+        "claim": "Flagged txn from device profile marked New for this account (profile unavailable \u2014 no identity record)",
+        "source": "graph",
+        "ref": "query:card_window(card_id=C08106-K1,hours=72)",
+        "entity_ids": [
+          "3583227"
+        ]
+      },
+      {
+        "claim": "Burst of 8 online txns within 48h on this card (amounts ['$92.86', '$128.33', '$16.05', '$15.99'])",
+        "source": "graph",
+        "ref": "query:card_window(card_id=C08106-K1,hours=48)",
+        "entity_ids": [
+          "3580804",
+          "3583227",
+          "3583499",
+          "3583503",
+          "3584017",
+          "3585446",
+          "3585726",
+          "3587858"
+        ]
+      },
+      {
+        "claim": "Cardholder disputes txn 3583227 ('never made this purchase')",
+        "source": "customer",
+        "ref": "trigger:customer_report",
+        "entity_ids": [
+          "3583227"
+        ]
+      },
+      {
+        "claim": "Cardholder response assumed: Customer states they did not make this purchase and still has the card",
+        "source": "customer",
+        "ref": "evidence_request:1",
+        "entity_ids": []
+      }
+    ],
+    "similar_prior_cases": [
+      "CC-3532",
+      "CC-0011",
+      "CC-0018",
+      "CC-0019",
+      "CC-0029"
+    ],
+    "summary": "Fraud (card_not_present_new_device) with exposure $384.43. Alert fired by customer_report on txn 3583227 ($128.33, online, risk 0.34) on C08106-K1. Live TigerGraph graph reachable via MCP; offline indexes mirror the installed GSQL queries. Flagged txn from device profile marked New for this account (profile unavailable \u2014 no identity record).",
+    "written_to_graph": true,
+    "graph_case_id": "CASE-HHG-004",
+    "trigger_type": "customer_report",
+    "card_id": "C08106-K1",
+    "customer_id": "C08106",
+    "flagged_txn_id": "3583227",
+    "initial_probability": 0.97,
+    "policy_trace": [
+      {
+        "policy": "R1",
+        "stages": [
+          "initial"
+        ],
+        "actions": [
+          "DECLINE_TRANSACTION",
+          "VERIFY_WITH_CUSTOMER"
+        ]
+      },
+      {
+        "policy": "R2",
+        "stages": [
+          "final"
+        ],
+        "actions": [
+          "BLOCK_CARD",
+          "CREATE_CASE"
+        ]
+      }
+    ],
+    "graph_snapshot": {
+      "card_id": "C08106-K1",
+      "flagged_txn_id": "3583227",
+      "nodes": [
+        {
+          "id": "CASE-HHG-004",
+          "kind": "case",
+          "label": "HHG-004",
+          "detail": "fraud \u00b7 card not present new device"
+        },
+        {
+          "id": "C08106-K1",
+          "kind": "card",
+          "label": "C08106-K1",
+          "detail": "customer_report \u00b7 216 txns in card history"
+        },
+        {
+          "id": "3583227",
+          "kind": "txn",
+          "label": "txn 3583227",
+          "detail": "$128.33 \u00b7 online \u00b7 risk 0.34 \u00b7 2016-12-29",
+          "flagged": true,
+          "in_scope": true,
+          "first": false,
+          "amt": 128.33,
+          "ts": "2016-12-29 01:53",
+          "channel": "online"
+        },
+        {
+          "id": "3580804",
+          "kind": "txn",
+          "label": "txn 3580804",
+          "detail": "$92.86 \u00b7 online \u00b7 risk 0.46 \u00b7 2016-12-28",
+          "in_scope": true,
+          "first": true,
+          "amt": 92.86,
+          "ts": "2016-12-28 02:21",
+          "channel": "online"
+        },
+        {
+          "id": "3583499",
+          "kind": "txn",
+          "label": "txn 3583499",
+          "detail": "$16.05 \u00b7 online \u00b7 risk 0.18 \u00b7 2016-12-29",
+          "in_scope": true,
+          "first": false,
+          "amt": 16.05,
+          "ts": "2016-12-29 09:08",
+          "channel": "online"
+        },
+        {
+          "id": "3583503",
+          "kind": "txn",
+          "label": "txn 3583503",
+          "detail": "$15.99 \u00b7 online \u00b7 risk 0.13 \u00b7 2016-12-29",
+          "in_scope": true,
+          "first": false,
+          "amt": 15.99,
+          "ts": "2016-12-29 09:29",
+          "channel": "online"
+        },
+        {
+          "id": "3584017",
+          "kind": "txn",
+          "label": "txn 3584017",
+          "detail": "$6.48 \u00b7 online \u00b7 risk 0.08 \u00b7 2016-12-29",
+          "in_scope": true,
+          "first": false,
+          "amt": 6.48,
+          "ts": "2016-12-29 15:59",
+          "channel": "online"
+        },
+        {
+          "id": "3585446",
+          "kind": "txn",
+          "label": "txn 3585446",
+          "detail": "$83.87 \u00b7 online \u00b7 risk 0.16 \u00b7 2016-12-30",
+          "in_scope": true,
+          "first": false,
+          "amt": 83.87,
+          "ts": "2016-12-30 00:29",
+          "channel": "online"
+        },
+        {
+          "id": "3585726",
+          "kind": "txn",
+          "label": "txn 3585726",
+          "detail": "$22.76 \u00b7 online \u00b7 risk 0.18 \u00b7 2016-12-30",
+          "in_scope": true,
+          "first": false,
+          "amt": 22.76,
+          "ts": "2016-12-30 02:24",
+          "channel": "online"
+        },
+        {
+          "id": "3587858",
+          "kind": "txn",
+          "label": "txn 3587858",
+          "detail": "$18.09 \u00b7 online \u00b7 risk 0.07 \u00b7 2016-12-30",
+          "in_scope": true,
+          "first": false,
+          "amt": 18.09,
+          "ts": "2016-12-30 23:24",
+          "channel": "online"
+        },
+        {
+          "id": "CC-3532",
+          "kind": "prior",
+          "label": "CC-3532",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-0011",
+          "kind": "prior",
+          "label": "CC-0011",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-0018",
+          "kind": "prior",
+          "label": "CC-0018",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-0019",
+          "kind": "prior",
+          "label": "CC-0019",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-0029",
+          "kind": "prior",
+          "label": "CC-0029",
+          "detail": "similar closed case"
+        }
+      ],
+      "edges": [
+        {
+          "from": "CASE-HHG-004",
+          "to": "C08106-K1",
+          "label": "investigates"
+        },
+        {
+          "from": "C08106-K1",
+          "to": "3583227",
+          "label": "flagged"
+        },
+        {
+          "from": "C08106-K1",
+          "to": "3580804",
+          "label": "linked"
+        },
+        {
+          "from": "C08106-K1",
+          "to": "3583499",
+          "label": "linked"
+        },
+        {
+          "from": "C08106-K1",
+          "to": "3583503",
+          "label": "linked"
+        },
+        {
+          "from": "C08106-K1",
+          "to": "3584017",
+          "label": "linked"
+        },
+        {
+          "from": "C08106-K1",
+          "to": "3585446",
+          "label": "linked"
+        },
+        {
+          "from": "C08106-K1",
+          "to": "3585726",
+          "label": "linked"
+        },
+        {
+          "from": "C08106-K1",
+          "to": "3587858",
+          "label": "linked"
+        },
+        {
+          "from": "CASE-HHG-004",
+          "to": "CC-3532",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-004",
+          "to": "CC-0011",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-004",
+          "to": "CC-0018",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-004",
+          "to": "CC-0019",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-004",
+          "to": "CC-0029",
+          "label": "similar"
+        }
+      ]
+    }
+  },
+  "evidence_requests": [
+    {
+      "type": "customer_validation",
+      "asked_after_step": 6,
+      "assumed_response": "Customer states they did not make this purchase and still has the card"
+    }
+  ],
+  "next_best_actions": {
+    "initial": [
+      {
+        "action": "DECLINE_TRANSACTION",
+        "route": "L1",
+        "reason": "R1 passed: corroborated CNP, decline pending auth"
+      },
+      {
+        "action": "VERIFY_WITH_CUSTOMER",
+        "route": "auto",
+        "reason": "R1: confirm with cardholder"
+      }
+    ],
+    "final": [
+      {
+        "action": "BLOCK_CARD",
+        "route": "L1",
+        "reason": "R2: customer denied; exposure $384.43"
+      },
+      {
+        "action": "CREATE_CASE",
+        "route": "auto",
+        "reason": "R2"
+      }
+    ],
+    "what_changed": "Assumed customer_validation response ('Customer states they did not make this purchase and still has the card') moved probability 0.97->0.97; actions updated per policy."
+  },
+  "sar": {
+    "file": false,
+    "reason": "No report: verdict=fraud, exposure=$384.43, no shared-origin/coordinated trigger (3a)",
+    "narrative": "",
+    "subjects": [],
+    "total_amount_usd": 0,
+    "activity_dates": []
+  },
+  "stop_reason": "Probability 0.97 with 6 independent evidence items \u2014 defensible stop (policy 6).",
+  "tool_calls": 10,
+  "tokens": 3000,
+  "latency_s": 6.4
+}

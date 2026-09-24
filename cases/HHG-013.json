@@ -1,0 +1,358 @@
+{
+  "case_id": "HHG-013",
+  "case": {
+    "status": "closed_fraud",
+    "verdict": "fraud",
+    "fraud_probability": 0.97,
+    "pattern": "card_not_present_fraud",
+    "pattern_description": "",
+    "affected_txn_ids": [
+      "3526826"
+    ],
+    "first_suspicious_txn_id": "3526826",
+    "connected_card_ids": [
+      "C00073-K2",
+      "C00788-K1",
+      "C02147-K2",
+      "C02782-K2",
+      "C03488-K2"
+    ],
+    "connected_device_profiles": [
+      "Windows |  | chrome 66.0 | "
+    ],
+    "exposure_usd": 35.66,
+    "evidence": [
+      {
+        "claim": "Alert fired by risk_score on txn 3526826 ($35.66, online, risk 0.76) on C07671-K2",
+        "source": "graph",
+        "ref": "query:card_window(card_id=C07671-K2,hours=72)",
+        "entity_ids": [
+          "3526826",
+          "C07671-K2"
+        ]
+      },
+      {
+        "claim": "Live TigerGraph graph reachable via MCP; offline indexes mirror the installed GSQL queries",
+        "source": "graph",
+        "ref": "mcp:tigergraph__list_graphs",
+        "entity_ids": [
+          "C07671-K2"
+        ]
+      },
+      {
+        "claim": "Flagged txn from device profile marked New for this account (Windows |  | chrome 66.0 | )",
+        "source": "graph",
+        "ref": "query:device_neighbors(device_id=Windows |  | chrome 66.0 | )",
+        "entity_ids": [
+          "3526826"
+        ]
+      },
+      {
+        "claim": "Device profile shared across 34 cards (C00073-K2, C00788-K1, C02147-K2, C02782-K2) in window \u2014 possible ring (R6)",
+        "source": "graph",
+        "ref": "query:device_neighbors",
+        "entity_ids": [
+          "3515438",
+          "3527033",
+          "3512449",
+          "3512451",
+          "3512900",
+          "3527500",
+          "C00073-K2",
+          "C00788-K1",
+          "C02147-K2",
+          "C02782-K2"
+        ]
+      },
+      {
+        "claim": "Cardholder response assumed: Customer states they did not make this purchase and still has the card",
+        "source": "customer",
+        "ref": "evidence_request:1",
+        "entity_ids": []
+      }
+    ],
+    "similar_prior_cases": [
+      "CC-2797",
+      "CC-2997",
+      "CC-4371",
+      "CC-5012",
+      "CC-0014"
+    ],
+    "summary": "Fraud (card_not_present_fraud) with exposure $35.66. Alert fired by risk_score on txn 3526826 ($35.66, online, risk 0.76) on C07671-K2. Live TigerGraph graph reachable via MCP; offline indexes mirror the installed GSQL queries. Flagged txn from device profile marked New for this account (Windows | | chrome 66.0 | ).",
+    "written_to_graph": true,
+    "graph_case_id": "CASE-HHG-013",
+    "trigger_type": "risk_score",
+    "card_id": "C07671-K2",
+    "customer_id": "C07671",
+    "flagged_txn_id": "3526826",
+    "initial_probability": 0.65,
+    "policy_trace": [
+      {
+        "policy": "R1",
+        "stages": [
+          "initial"
+        ],
+        "actions": [
+          "VERIFY_WITH_CUSTOMER"
+        ]
+      },
+      {
+        "policy": "R2",
+        "stages": [
+          "final"
+        ],
+        "actions": [
+          "BLOCK_CARD",
+          "CREATE_CASE",
+          "FILE_REPORT"
+        ]
+      },
+      {
+        "policy": "R4",
+        "stages": [
+          "initial"
+        ],
+        "actions": [
+          "MONITOR_CARD"
+        ]
+      },
+      {
+        "policy": "R6",
+        "stages": [
+          "final"
+        ],
+        "actions": [
+          "MONITOR_CONNECTED_CARDS"
+        ]
+      }
+    ],
+    "graph_snapshot": {
+      "card_id": "C07671-K2",
+      "flagged_txn_id": "3526826",
+      "nodes": [
+        {
+          "id": "CASE-HHG-013",
+          "kind": "case",
+          "label": "HHG-013",
+          "detail": "fraud \u00b7 card not present fraud"
+        },
+        {
+          "id": "C07671-K2",
+          "kind": "card",
+          "label": "C07671-K2",
+          "detail": "risk_score \u00b7 1561 txns in card history"
+        },
+        {
+          "id": "3526826",
+          "kind": "txn",
+          "label": "txn 3526826",
+          "detail": "$35.66 \u00b7 online \u00b7 risk 0.76 \u00b7 2016-12-09",
+          "flagged": true,
+          "in_scope": true,
+          "first": true,
+          "amt": 35.66,
+          "ts": "2016-12-09 02:39",
+          "channel": "online"
+        },
+        {
+          "id": "C00073-K2",
+          "kind": "card",
+          "label": "C00073-K2",
+          "detail": "shared origin: shared device profile Windows |  | chrome 66.0 | "
+        },
+        {
+          "id": "C00788-K1",
+          "kind": "card",
+          "label": "C00788-K1",
+          "detail": "shared origin: shared device profile Windows |  | chrome 66.0 | "
+        },
+        {
+          "id": "C02147-K2",
+          "kind": "card",
+          "label": "C02147-K2",
+          "detail": "shared origin: shared device profile Windows |  | chrome 66.0 | "
+        },
+        {
+          "id": "C02782-K2",
+          "kind": "card",
+          "label": "C02782-K2",
+          "detail": "shared origin: shared device profile Windows |  | chrome 66.0 | "
+        },
+        {
+          "id": "C03488-K2",
+          "kind": "card",
+          "label": "C03488-K2",
+          "detail": "shared origin: shared device profile Windows |  | chrome 66.0 | "
+        },
+        {
+          "id": "Windows |  | chrome 66.0 | ",
+          "kind": "device",
+          "label": "Windows |  | chrome 66.0 | ",
+          "detail": "shared device profile Windows |  | chrome 66.0 | "
+        },
+        {
+          "id": "CC-2797",
+          "kind": "prior",
+          "label": "CC-2797",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-2997",
+          "kind": "prior",
+          "label": "CC-2997",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-4371",
+          "kind": "prior",
+          "label": "CC-4371",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-5012",
+          "kind": "prior",
+          "label": "CC-5012",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-0014",
+          "kind": "prior",
+          "label": "CC-0014",
+          "detail": "similar closed case"
+        }
+      ],
+      "edges": [
+        {
+          "from": "CASE-HHG-013",
+          "to": "C07671-K2",
+          "label": "investigates"
+        },
+        {
+          "from": "C07671-K2",
+          "to": "3526826",
+          "label": "flagged"
+        },
+        {
+          "from": "C07671-K2",
+          "to": "C00073-K2",
+          "label": "shared origin"
+        },
+        {
+          "from": "C07671-K2",
+          "to": "C00788-K1",
+          "label": "shared origin"
+        },
+        {
+          "from": "C07671-K2",
+          "to": "C02147-K2",
+          "label": "shared origin"
+        },
+        {
+          "from": "C07671-K2",
+          "to": "C02782-K2",
+          "label": "shared origin"
+        },
+        {
+          "from": "C07671-K2",
+          "to": "C03488-K2",
+          "label": "shared origin"
+        },
+        {
+          "from": "C07671-K2",
+          "to": "Windows |  | chrome 66.0 | ",
+          "label": "uses"
+        },
+        {
+          "from": "CASE-HHG-013",
+          "to": "CC-2797",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-013",
+          "to": "CC-2997",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-013",
+          "to": "CC-4371",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-013",
+          "to": "CC-5012",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-013",
+          "to": "CC-0014",
+          "label": "similar"
+        }
+      ]
+    }
+  },
+  "evidence_requests": [
+    {
+      "type": "customer_validation",
+      "asked_after_step": 5,
+      "assumed_response": "Customer states they did not make this purchase and still has the card"
+    }
+  ],
+  "next_best_actions": {
+    "initial": [
+      {
+        "action": "VERIFY_WITH_CUSTOMER",
+        "route": "auto",
+        "reason": "R1: uncertain, verify"
+      },
+      {
+        "action": "MONITOR_CARD",
+        "route": "auto",
+        "reason": "R4"
+      }
+    ],
+    "final": [
+      {
+        "action": "BLOCK_CARD",
+        "route": "L1",
+        "reason": "R2: customer denied; exposure $35.66"
+      },
+      {
+        "action": "CREATE_CASE",
+        "route": "auto",
+        "reason": "R2"
+      },
+      {
+        "action": "FILE_REPORT",
+        "route": "L2",
+        "reason": "R2: exposure>$1000 or shared-origin link"
+      },
+      {
+        "action": "MONITOR_CONNECTED_CARDS",
+        "route": "auto",
+        "reason": "R6: shared device profile Windows |  | chrome 66.0 | "
+      }
+    ],
+    "what_changed": "Assumed customer_validation response ('Customer states they did not make this purchase and still has the card') moved probability 0.65->0.97; actions updated per policy."
+  },
+  "sar": {
+    "file": true,
+    "reason": "R2/R6/R9: confirmed fraud with shared origin (shared device profile Windows |  | chrome 66.0 | )",
+    "narrative": "The account holder identified as C07671 used the card C07671-K2 for a single linked transaction on 2016-12-09. The transaction, identified as 3526826, was for the amount of $35.66 and was processed through an online channel. The billing region associated with the transaction was recorded as the default region for the card. The activity was classified as card not present fraud because it originated from a new device that had not been used previously by the customer. Device profiling showed a Windows operating system and Chrome version 66.0, which did not match the customer's typical device pattern. The customer denied authorizing the transaction when contacted. The sequence of events, the denial, and the shared device profile raised suspicion of fraudulent use. The risk score generated by the monitoring system triggered the alert and the supporting evidence confirmed the suspicious nature of the activity.",
+    "subjects": [
+      "C07671",
+      "C07671-K2",
+      "C00073-K2",
+      "C00788-K1",
+      "C02147-K2"
+    ],
+    "total_amount_usd": 35.66,
+    "activity_dates": [
+      "2016-12-09",
+      "2016-12-09"
+    ]
+  },
+  "stop_reason": "Probability 0.97 with 5 independent evidence items \u2014 defensible stop (policy 6).",
+  "tool_calls": 11,
+  "tokens": 2700,
+  "latency_s": 9.8
+}

@@ -1,0 +1,58 @@
+/* Installed queries for fraud investigation. Install after loading.
+   Primary ids are mirrored as regular attributes (see schema.gsql) so WHERE
+   can filter on them. Params use p_ prefix (limit/since/pattern are reserved).
+   All edges are UNDIRECTED (see schema.gsql), so one hop form -(E)- walks both ways.
+*/
+USE GRAPH FraudGraph
+
+/* 1. Card window: ordered txns on a card (client filters to anchor window) */
+CREATE QUERY card_window(STRING p_card_id) FOR GRAPH FraudGraph {
+  Seed = {Card.*};
+  C = SELECT s FROM Seed:s WHERE s.card_id == p_card_id;
+  T = SELECT t FROM C:s -(MADE)- Transaction:t ORDER BY t.ts ASC LIMIT 500;
+  PRINT T;
+}
+
+/* 2. Device neighbors: all cards/txns sharing a device profile */
+CREATE QUERY device_neighbors(STRING p_device) FOR GRAPH FraudGraph {
+  D = {DeviceProfile.*};
+  Seed = SELECT d FROM D:d WHERE d.device_id == p_device;
+  T = SELECT t FROM Seed:s -(FROM_DEVICE)- Transaction:t LIMIT 50;
+  C = SELECT c FROM T:t -(MADE)- Card:c;
+  PRINT T;
+  PRINT C;
+}
+
+/* 3. Region history: billing regions seen on a card */
+CREATE QUERY region_history(STRING p_card_id) FOR GRAPH FraudGraph {
+  Seed = {Card.*};
+  C = SELECT s FROM Seed:s WHERE s.card_id == p_card_id;
+  T = SELECT t FROM C:s -(MADE)- Transaction:t;
+  R = SELECT r FROM T:t -(BILLED_IN)- BillingRegion:r;
+  PRINT R;
+}
+
+/* 4. Card history stats: recent baseline (channel/product/amount fit) */
+CREATE QUERY card_history_stats(STRING p_card_id) FOR GRAPH FraudGraph {
+  Seed = {Card.*};
+  C = SELECT s FROM Seed:s WHERE s.card_id == p_card_id;
+  T = SELECT t FROM C:s -(MADE)- Transaction:t ORDER BY t.ts DESC LIMIT 200;
+  PRINT T;
+}
+
+/* 5. Email fan-out: cards sharing a purchaser email domain */
+CREATE QUERY email_fanout(STRING p_domain) FOR GRAPH FraudGraph {
+  E = {EmailDomain.*};
+  Seed = SELECT s FROM E:s WHERE s.domain == p_domain;
+  T = SELECT t FROM Seed:s -(PURCHASER_EMAIL)- Transaction:t LIMIT 200;
+  C = SELECT c FROM T:t -(MADE)- Card:c;
+  PRINT C;
+  PRINT T;
+}
+
+/* 6. Similar closed cases by pattern, biggest exposure first */
+CREATE QUERY closed_cases_by_pattern(STRING p_pattern) FOR GRAPH FraudGraph {
+  S = {ClosedCase.*};
+  R = SELECT c FROM S:c WHERE c.pattern == p_pattern ORDER BY c.exposure DESC LIMIT 10;
+  PRINT R;
+}

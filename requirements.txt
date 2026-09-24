@@ -1,0 +1,12 @@
+# HHGOA TigerGraph Fraud Investigation Agent
+# Python 3.10+ (tested 3.14), TigerGraph Savanna, gpt-oss-20b via Groq
+openai>=2.0
+pyTigerGraph>=2.0.4
+tigergraph-mcp>=1.0.0
+mcp>=1.0.0
+langchain-mcp-adapters>=0.1.0
+python-dotenv>=1.0.0
+streamlit>=1.33
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.0

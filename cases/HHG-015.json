@@ -1,0 +1,392 @@
+{
+  "case_id": "HHG-015",
+  "case": {
+    "status": "closed_fraud",
+    "verdict": "fraud",
+    "fraud_probability": 0.88,
+    "pattern": "account_takeover",
+    "pattern_description": "",
+    "affected_txn_ids": [
+      "3464869"
+    ],
+    "first_suspicious_txn_id": "3464869",
+    "connected_card_ids": [
+      "C00681-K1",
+      "C00735-K1",
+      "C01109-K2",
+      "C01155-K2",
+      "C01599-K1",
+      "C01618-K3",
+      "C01846-K1",
+      "C02881-K1",
+      "C05292-K1",
+      "C05704-K2"
+    ],
+    "connected_device_profiles": [
+      "Trident/7.0 | Windows 8.1 | ie 11.0 for desktop | 1680x1050"
+    ],
+    "exposure_usd": 599.94,
+    "evidence": [
+      {
+        "claim": "Alert fired by risk_score on txn 3464869 ($599.94, online, risk 0.77) on C03042-K1",
+        "source": "graph",
+        "ref": "query:card_window(card_id=C03042-K1,hours=72)",
+        "entity_ids": [
+          "3464869",
+          "C03042-K1"
+        ]
+      },
+      {
+        "claim": "Live TigerGraph graph reachable via MCP; offline indexes mirror the installed GSQL queries",
+        "source": "graph",
+        "ref": "mcp:tigergraph__list_graphs",
+        "entity_ids": [
+          "C03042-K1"
+        ]
+      },
+      {
+        "claim": "Flagged txn from device profile marked New for this account (Trident/7.0 | Windows 8.1 | ie 11.0 for desktop | 1680x1050)",
+        "source": "graph",
+        "ref": "query:device_neighbors(device_id=Trident/7.0 | Windows 8.1 | ie 11.0 for desktop | 1680x1050)",
+        "entity_ids": [
+          "3464869"
+        ]
+      },
+      {
+        "claim": "Device profile shared across 8 cards (C00681-K1, C01155-K2, C02881-K1, C03042-K1) in window \u2014 possible ring (R6)",
+        "source": "graph",
+        "ref": "query:device_neighbors",
+        "entity_ids": [
+          "3044420",
+          "3044023",
+          "3084880",
+          "3087889",
+          "3161254",
+          "3355051",
+          "C00681-K1",
+          "C01155-K2",
+          "C02881-K1",
+          "C03042-K1"
+        ]
+      },
+      {
+        "claim": "Email domain anonymous.com (P_emaildomain) fans out to 41 cards in 2-week window (R6)",
+        "source": "graph",
+        "ref": "query:email_fanout",
+        "entity_ids": [
+          "3425643",
+          "3425686",
+          "3425714",
+          "3425720",
+          "3425724",
+          "3425730"
+        ]
+      },
+      {
+        "claim": "Email domain anonymous.com (R_emaildomain) fans out to 41 cards in 2-week window (R6)",
+        "source": "graph",
+        "ref": "query:email_fanout",
+        "entity_ids": [
+          "3425643",
+          "3425686",
+          "3425714",
+          "3425720",
+          "3425724",
+          "3425730"
+        ]
+      },
+      {
+        "claim": "Mixed-channel activity inconsistent with cardholder plus device/proxy anomaly \u2014 credential compromise, not just number theft",
+        "source": "graph",
+        "ref": "query:card_window(card_id=C03042-K1,hours=72)",
+        "entity_ids": [
+          "3462387",
+          "3462404",
+          "3464869",
+          "3468946"
+        ]
+      },
+      {
+        "claim": "Cardholder response assumed: Customer states they did not make this purchase and still has the card",
+        "source": "customer",
+        "ref": "evidence_request:1",
+        "entity_ids": []
+      }
+    ],
+    "similar_prior_cases": [
+      "CC-0364",
+      "CC-1289",
+      "CC-1454",
+      "CC-1690",
+      "CC-1960"
+    ],
+    "summary": "Fraud (account_takeover) with exposure $599.94. Alert fired by risk_score on txn 3464869 ($599.94, online, risk 0.77) on C03042-K1. Live TigerGraph graph reachable via MCP; offline indexes mirror the installed GSQL queries. Flagged txn from device profile marked New for this account (Trident/7.0 | Windows 8.1 | ie 11.0 for desktop | 1680x1050).",
+    "written_to_graph": true,
+    "graph_case_id": "CASE-HHG-015",
+    "trigger_type": "risk_score",
+    "card_id": "C03042-K1",
+    "customer_id": "C03042",
+    "flagged_txn_id": "3464869",
+    "initial_probability": 0.53,
+    "policy_trace": [
+      {
+        "policy": "R1",
+        "stages": [
+          "initial"
+        ],
+        "actions": [
+          "STEP_UP_AUTH",
+          "VERIFY_WITH_CUSTOMER"
+        ]
+      },
+      {
+        "policy": "R2",
+        "stages": [
+          "final"
+        ],
+        "actions": [
+          "BLOCK_CARD",
+          "CREATE_CASE",
+          "FILE_REPORT"
+        ]
+      },
+      {
+        "policy": "R6",
+        "stages": [
+          "final"
+        ],
+        "actions": [
+          "MONITOR_CONNECTED_CARDS"
+        ]
+      }
+    ],
+    "graph_snapshot": {
+      "card_id": "C03042-K1",
+      "flagged_txn_id": "3464869",
+      "nodes": [
+        {
+          "id": "CASE-HHG-015",
+          "kind": "case",
+          "label": "HHG-015",
+          "detail": "fraud \u00b7 account takeover"
+        },
+        {
+          "id": "C03042-K1",
+          "kind": "card",
+          "label": "C03042-K1",
+          "detail": "risk_score \u00b7 79 txns in card history"
+        },
+        {
+          "id": "3464869",
+          "kind": "txn",
+          "label": "txn 3464869",
+          "detail": "$599.94 \u00b7 online \u00b7 risk 0.77 \u00b7 2016-11-17",
+          "flagged": true,
+          "in_scope": true,
+          "first": true,
+          "amt": 599.94,
+          "ts": "2016-11-17 14:03",
+          "channel": "online"
+        },
+        {
+          "id": "C00681-K1",
+          "kind": "card",
+          "label": "C00681-K1",
+          "detail": "shared origin: shared device profile Trident/7.0 | Windows 8.1 | ie 11.0 fo"
+        },
+        {
+          "id": "C00735-K1",
+          "kind": "card",
+          "label": "C00735-K1",
+          "detail": "shared origin: shared device profile Trident/7.0 | Windows 8.1 | ie 11.0 fo"
+        },
+        {
+          "id": "C01109-K2",
+          "kind": "card",
+          "label": "C01109-K2",
+          "detail": "shared origin: shared device profile Trident/7.0 | Windows 8.1 | ie 11.0 fo"
+        },
+        {
+          "id": "C01155-K2",
+          "kind": "card",
+          "label": "C01155-K2",
+          "detail": "shared origin: shared device profile Trident/7.0 | Windows 8.1 | ie 11.0 fo"
+        },
+        {
+          "id": "C01599-K1",
+          "kind": "card",
+          "label": "C01599-K1",
+          "detail": "shared origin: shared device profile Trident/7.0 | Windows 8.1 | ie 11.0 fo"
+        },
+        {
+          "id": "Trident/7.0 | Windows 8.1 | ie 11.0 for desktop | 1680x1050",
+          "kind": "device",
+          "label": "Trident/7.0 | Windows 8.1 | ie 11.0 for de",
+          "detail": "shared device profile Trident/7.0 | Windows 8.1 | ie 11.0 for desktop | 1680x1050"
+        },
+        {
+          "id": "CC-0364",
+          "kind": "prior",
+          "label": "CC-0364",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-1289",
+          "kind": "prior",
+          "label": "CC-1289",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-1454",
+          "kind": "prior",
+          "label": "CC-1454",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-1690",
+          "kind": "prior",
+          "label": "CC-1690",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-1960",
+          "kind": "prior",
+          "label": "CC-1960",
+          "detail": "similar closed case"
+        }
+      ],
+      "edges": [
+        {
+          "from": "CASE-HHG-015",
+          "to": "C03042-K1",
+          "label": "investigates"
+        },
+        {
+          "from": "C03042-K1",
+          "to": "3464869",
+          "label": "flagged"
+        },
+        {
+          "from": "C03042-K1",
+          "to": "C00681-K1",
+          "label": "shared origin"
+        },
+        {
+          "from": "C03042-K1",
+          "to": "C00735-K1",
+          "label": "shared origin"
+        },
+        {
+          "from": "C03042-K1",
+          "to": "C01109-K2",
+          "label": "shared origin"
+        },
+        {
+          "from": "C03042-K1",
+          "to": "C01155-K2",
+          "label": "shared origin"
+        },
+        {
+          "from": "C03042-K1",
+          "to": "C01599-K1",
+          "label": "shared origin"
+        },
+        {
+          "from": "C03042-K1",
+          "to": "Trident/7.0 | Windows 8.1 | ie 11.0 for desktop | 1680x1050",
+          "label": "uses"
+        },
+        {
+          "from": "CASE-HHG-015",
+          "to": "CC-0364",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-015",
+          "to": "CC-1289",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-015",
+          "to": "CC-1454",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-015",
+          "to": "CC-1690",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-015",
+          "to": "CC-1960",
+          "label": "similar"
+        }
+      ]
+    }
+  },
+  "evidence_requests": [
+    {
+      "type": "customer_validation",
+      "asked_after_step": 8,
+      "assumed_response": "Customer states they did not make this purchase and still has the card"
+    }
+  ],
+  "next_best_actions": {
+    "initial": [
+      {
+        "action": "STEP_UP_AUTH",
+        "route": "auto",
+        "reason": "R1: credential doubt, step up first"
+      },
+      {
+        "action": "VERIFY_WITH_CUSTOMER",
+        "route": "auto",
+        "reason": "R1"
+      }
+    ],
+    "final": [
+      {
+        "action": "BLOCK_CARD",
+        "route": "L1",
+        "reason": "R2: customer denied; exposure $599.94"
+      },
+      {
+        "action": "CREATE_CASE",
+        "route": "auto",
+        "reason": "R2"
+      },
+      {
+        "action": "FILE_REPORT",
+        "route": "L2",
+        "reason": "R2: exposure>$1000 or shared-origin link"
+      },
+      {
+        "action": "MONITOR_CONNECTED_CARDS",
+        "route": "auto",
+        "reason": "R6: shared device profile Trident/7.0 | Windows 8.1 | ie 11.0 for desktop | 1680x1050"
+      }
+    ],
+    "what_changed": "Assumed customer_validation response ('Customer states they did not make this purchase and still has the card') moved probability 0.53->0.88; actions updated per policy."
+  },
+  "sar": {
+    "file": true,
+    "reason": "R2/R6/R9: confirmed fraud with shared origin (shared device profile Trident/7.0 | Windows 8.1 | ie 11.0 for desktop | 1680x1050)",
+    "narrative": "The investigation identified customer C03042 and associated accounts C03042-K1 C00681-K1 C00735-K1 C01109-K2 as subjects. On 2016-11-17 the card C03042-K1 was used for two linked online transactions that together amounted to 599.94 dollars. One of the transactions, identified as 3464869, was flagged for the full amount of 599.94 dollars. Both transactions originated from billing region 327.0 through an online channel. The activity was traced to a new device that accessed the account after an apparent takeover. The device profile reported a Trident/7.",
+    "subjects": [
+      "C03042",
+      "C03042-K1",
+      "C00681-K1",
+      "C00735-K1",
+      "C01109-K2"
+    ],
+    "total_amount_usd": 599.94,
+    "activity_dates": [
+      "2016-11-17",
+      "2016-11-17"
+    ]
+  },
+  "stop_reason": "Probability 0.88 with 8 independent evidence items \u2014 defensible stop (policy 6).",
+  "tool_calls": 11,
+  "tokens": 3600,
+  "latency_s": 14.1
+}

@@ -1,0 +1,358 @@
+{
+  "case_id": "HHG-005",
+  "case": {
+    "status": "closed_fraud",
+    "verdict": "fraud",
+    "fraud_probability": 0.95,
+    "pattern": "card_not_present_fraud",
+    "pattern_description": "",
+    "affected_txn_ids": [
+      "3523199"
+    ],
+    "first_suspicious_txn_id": "3523199",
+    "connected_card_ids": [
+      "C01104-K2",
+      "C01138-K2",
+      "C01155-K2",
+      "C01953-K2",
+      "C01982-K2"
+    ],
+    "connected_device_profiles": [
+      "iOS Device | iOS 9.3.5 | mobile safari 9.0 | 1024x768"
+    ],
+    "exposure_usd": 100.07,
+    "evidence": [
+      {
+        "claim": "Alert fired by risk_score on txn 3523199 ($100.07, online, risk 0.54) on C02923-K1",
+        "source": "graph",
+        "ref": "query:card_window(card_id=C02923-K1,hours=72)",
+        "entity_ids": [
+          "3523199",
+          "C02923-K1"
+        ]
+      },
+      {
+        "claim": "Live TigerGraph graph reachable via MCP; offline indexes mirror the installed GSQL queries",
+        "source": "graph",
+        "ref": "mcp:tigergraph__list_graphs",
+        "entity_ids": [
+          "C02923-K1"
+        ]
+      },
+      {
+        "claim": "Flagged txn from device profile marked New for this account (iOS Device | iOS 9.3.5 | mobile safari 9.0 | 1024x768)",
+        "source": "graph",
+        "ref": "query:device_neighbors(device_id=iOS Device | iOS 9.3.5 | mobile safari 9.0 | 1024x768)",
+        "entity_ids": [
+          "3523199"
+        ]
+      },
+      {
+        "claim": "Device profile shared across 39 cards (C01104-K2, C01138-K2, C01155-K2, C01953-K2) in window \u2014 possible ring (R6)",
+        "source": "graph",
+        "ref": "query:device_neighbors",
+        "entity_ids": [
+          "3008757",
+          "3001959",
+          "3014272",
+          "3001702",
+          "3020515",
+          "3020422",
+          "C01104-K2",
+          "C01138-K2",
+          "C01155-K2",
+          "C01953-K2"
+        ]
+      },
+      {
+        "claim": "Cardholder response assumed: Customer states they did not make this purchase and still has the card",
+        "source": "customer",
+        "ref": "evidence_request:1",
+        "entity_ids": []
+      }
+    ],
+    "similar_prior_cases": [
+      "CC-1916",
+      "CC-3677",
+      "CC-0035",
+      "CC-0048",
+      "CC-0060"
+    ],
+    "summary": "Fraud (card_not_present_fraud) with exposure $100.07. Alert fired by risk_score on txn 3523199 ($100.07, online, risk 0.54) on C02923-K1. Live TigerGraph graph reachable via MCP; offline indexes mirror the installed GSQL queries. Flagged txn from device profile marked New for this account (iOS Device | iOS 9.3.5 | mobile safari 9.0 | 1024x768).",
+    "written_to_graph": true,
+    "graph_case_id": "CASE-HHG-005",
+    "trigger_type": "risk_score",
+    "card_id": "C02923-K1",
+    "customer_id": "C02923",
+    "flagged_txn_id": "3523199",
+    "initial_probability": 0.6,
+    "policy_trace": [
+      {
+        "policy": "R1",
+        "stages": [
+          "initial"
+        ],
+        "actions": [
+          "VERIFY_WITH_CUSTOMER"
+        ]
+      },
+      {
+        "policy": "R2",
+        "stages": [
+          "final"
+        ],
+        "actions": [
+          "BLOCK_CARD",
+          "CREATE_CASE",
+          "FILE_REPORT"
+        ]
+      },
+      {
+        "policy": "R4",
+        "stages": [
+          "initial"
+        ],
+        "actions": [
+          "MONITOR_CARD"
+        ]
+      },
+      {
+        "policy": "R6",
+        "stages": [
+          "final"
+        ],
+        "actions": [
+          "MONITOR_CONNECTED_CARDS"
+        ]
+      }
+    ],
+    "graph_snapshot": {
+      "card_id": "C02923-K1",
+      "flagged_txn_id": "3523199",
+      "nodes": [
+        {
+          "id": "CASE-HHG-005",
+          "kind": "case",
+          "label": "HHG-005",
+          "detail": "fraud \u00b7 card not present fraud"
+        },
+        {
+          "id": "C02923-K1",
+          "kind": "card",
+          "label": "C02923-K1",
+          "detail": "risk_score \u00b7 92 txns in card history"
+        },
+        {
+          "id": "3523199",
+          "kind": "txn",
+          "label": "txn 3523199",
+          "detail": "$100.07 \u00b7 online \u00b7 risk 0.54 \u00b7 2016-12-07",
+          "flagged": true,
+          "in_scope": true,
+          "first": true,
+          "amt": 100.07,
+          "ts": "2016-12-07 21:38",
+          "channel": "online"
+        },
+        {
+          "id": "C01104-K2",
+          "kind": "card",
+          "label": "C01104-K2",
+          "detail": "shared origin: shared device profile iOS Device | iOS 9.3.5 | mobile safari"
+        },
+        {
+          "id": "C01138-K2",
+          "kind": "card",
+          "label": "C01138-K2",
+          "detail": "shared origin: shared device profile iOS Device | iOS 9.3.5 | mobile safari"
+        },
+        {
+          "id": "C01155-K2",
+          "kind": "card",
+          "label": "C01155-K2",
+          "detail": "shared origin: shared device profile iOS Device | iOS 9.3.5 | mobile safari"
+        },
+        {
+          "id": "C01953-K2",
+          "kind": "card",
+          "label": "C01953-K2",
+          "detail": "shared origin: shared device profile iOS Device | iOS 9.3.5 | mobile safari"
+        },
+        {
+          "id": "C01982-K2",
+          "kind": "card",
+          "label": "C01982-K2",
+          "detail": "shared origin: shared device profile iOS Device | iOS 9.3.5 | mobile safari"
+        },
+        {
+          "id": "iOS Device | iOS 9.3.5 | mobile safari 9.0 | 1024x768",
+          "kind": "device",
+          "label": "iOS Device | iOS 9.3.5 | mobile safari 9.0",
+          "detail": "shared device profile iOS Device | iOS 9.3.5 | mobile safari 9.0 | 1024x768"
+        },
+        {
+          "id": "CC-1916",
+          "kind": "prior",
+          "label": "CC-1916",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-3677",
+          "kind": "prior",
+          "label": "CC-3677",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-0035",
+          "kind": "prior",
+          "label": "CC-0035",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-0048",
+          "kind": "prior",
+          "label": "CC-0048",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-0060",
+          "kind": "prior",
+          "label": "CC-0060",
+          "detail": "similar closed case"
+        }
+      ],
+      "edges": [
+        {
+          "from": "CASE-HHG-005",
+          "to": "C02923-K1",
+          "label": "investigates"
+        },
+        {
+          "from": "C02923-K1",
+          "to": "3523199",
+          "label": "flagged"
+        },
+        {
+          "from": "C02923-K1",
+          "to": "C01104-K2",
+          "label": "shared origin"
+        },
+        {
+          "from": "C02923-K1",
+          "to": "C01138-K2",
+          "label": "shared origin"
+        },
+        {
+          "from": "C02923-K1",
+          "to": "C01155-K2",
+          "label": "shared origin"
+        },
+        {
+          "from": "C02923-K1",
+          "to": "C01953-K2",
+          "label": "shared origin"
+        },
+        {
+          "from": "C02923-K1",
+          "to": "C01982-K2",
+          "label": "shared origin"
+        },
+        {
+          "from": "C02923-K1",
+          "to": "iOS Device | iOS 9.3.5 | mobile safari 9.0 | 1024x768",
+          "label": "uses"
+        },
+        {
+          "from": "CASE-HHG-005",
+          "to": "CC-1916",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-005",
+          "to": "CC-3677",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-005",
+          "to": "CC-0035",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-005",
+          "to": "CC-0048",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-005",
+          "to": "CC-0060",
+          "label": "similar"
+        }
+      ]
+    }
+  },
+  "evidence_requests": [
+    {
+      "type": "customer_validation",
+      "asked_after_step": 5,
+      "assumed_response": "Customer states they did not make this purchase and still has the card"
+    }
+  ],
+  "next_best_actions": {
+    "initial": [
+      {
+        "action": "VERIFY_WITH_CUSTOMER",
+        "route": "auto",
+        "reason": "R1: uncertain, verify"
+      },
+      {
+        "action": "MONITOR_CARD",
+        "route": "auto",
+        "reason": "R4"
+      }
+    ],
+    "final": [
+      {
+        "action": "BLOCK_CARD",
+        "route": "L1",
+        "reason": "R2: customer denied; exposure $100.07"
+      },
+      {
+        "action": "CREATE_CASE",
+        "route": "auto",
+        "reason": "R2"
+      },
+      {
+        "action": "FILE_REPORT",
+        "route": "L2",
+        "reason": "R2: exposure>$1000 or shared-origin link"
+      },
+      {
+        "action": "MONITOR_CONNECTED_CARDS",
+        "route": "auto",
+        "reason": "R6: shared device profile iOS Device | iOS 9.3.5 | mobile safari 9.0 | 1024x768"
+      }
+    ],
+    "what_changed": "Assumed customer_validation response ('Customer states they did not make this purchase and still has the card') moved probability 0.60->0.95; actions updated per policy."
+  },
+  "sar": {
+    "file": true,
+    "reason": "R2/R6/R9: confirmed fraud with shared origin (shared device profile iOS Device | iOS 9.3.5 | mobile safari 9.0 | 1024x768)",
+    "narrative": "Subject C02923 and associated card C02923-K1 were identified in a suspicious activity report. On 2016-12-07 the card was used for a single linked transaction that totaled 100.07 dollars. The transaction was recorded as flagged transaction 3523199 for the full amount of 100.07 dollars. The activity occurred.",
+    "subjects": [
+      "C02923",
+      "C02923-K1",
+      "C01104-K2",
+      "C01138-K2",
+      "C01155-K2"
+    ],
+    "total_amount_usd": 100.07,
+    "activity_dates": [
+      "2016-12-07",
+      "2016-12-07"
+    ]
+  },
+  "stop_reason": "Probability 0.95 with 5 independent evidence items \u2014 defensible stop (policy 6).",
+  "tool_calls": 11,
+  "tokens": 2700,
+  "latency_s": 10.1
+}

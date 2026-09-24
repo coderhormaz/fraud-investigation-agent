@@ -1,0 +1,358 @@
+{
+  "case_id": "HHG-017",
+  "case": {
+    "status": "closed_legitimate",
+    "verdict": "legitimate",
+    "fraud_probability": 0.02,
+    "pattern": "none",
+    "pattern_description": "",
+    "affected_txn_ids": [],
+    "first_suspicious_txn_id": "",
+    "connected_card_ids": [
+      "C00273-K1",
+      "C00750-K4",
+      "C01155-K2",
+      "C01162-K1",
+      "C01757-K1",
+      "C01897-K1",
+      "C01966-K1",
+      "C02180-K1",
+      "C02202-K1",
+      "C02897-K1"
+    ],
+    "connected_device_profiles": [
+      "Windows | Windows 10 | chrome 65.0 | 1920x1080"
+    ],
+    "exposure_usd": 0.0,
+    "evidence": [
+      {
+        "claim": "Alert fired by risk_score on txn 3450629 ($100.09, online, risk 0.57) on C04570-K1",
+        "source": "graph",
+        "ref": "query:card_window(card_id=C04570-K1,hours=72)",
+        "entity_ids": [
+          "3450629",
+          "C04570-K1"
+        ]
+      },
+      {
+        "claim": "Live TigerGraph graph reachable via MCP; offline indexes mirror the installed GSQL queries",
+        "source": "graph",
+        "ref": "mcp:tigergraph__list_graphs",
+        "entity_ids": [
+          "C04570-K1"
+        ]
+      },
+      {
+        "claim": "Burst of 3 online txns within 48h on this card (amounts ['$100.09', '$99.96', '$100.09'])",
+        "source": "graph",
+        "ref": "query:card_window(card_id=C04570-K1,hours=48)",
+        "entity_ids": [
+          "3450436",
+          "3450503",
+          "3450629"
+        ]
+      },
+      {
+        "claim": "Device profile shared across 30 cards (C00750-K4, C01162-K1, C01757-K1, C02180-K1) in window \u2014 possible ring (R6)",
+        "source": "graph",
+        "ref": "query:device_neighbors",
+        "entity_ids": [
+          "3376127",
+          "3379967",
+          "3383981",
+          "3387407",
+          "3387413",
+          "3385025",
+          "C00750-K4",
+          "C01162-K1",
+          "C01757-K1",
+          "C02180-K1"
+        ]
+      },
+      {
+        "claim": "Email domain anonymous.com (P_emaildomain) fans out to 41 cards in 2-week window (R6)",
+        "source": "graph",
+        "ref": "query:email_fanout",
+        "entity_ids": [
+          "3407381",
+          "3407402",
+          "3407416",
+          "3407417",
+          "3407431",
+          "3407432"
+        ]
+      },
+      {
+        "claim": "Email domain anonymous.com (R_emaildomain) fans out to 41 cards in 2-week window (R6)",
+        "source": "graph",
+        "ref": "query:email_fanout",
+        "entity_ids": [
+          "3407381",
+          "3407402",
+          "3407416",
+          "3407417",
+          "3407431",
+          "3407432"
+        ]
+      },
+      {
+        "claim": "Flagged amount+product matches cardholder's own recurring pattern (same merchant/amount monthly)",
+        "source": "graph",
+        "ref": "query:card_history_stats(card_id=C04570-K1)",
+        "entity_ids": [
+          "3450629"
+        ]
+      },
+      {
+        "claim": "Cardholder response assumed: Customer confirms the transaction is theirs (recognized merchant/amount)",
+        "source": "customer",
+        "ref": "evidence_request:1",
+        "entity_ids": []
+      }
+    ],
+    "similar_prior_cases": [
+      "CC-0318",
+      "CC-0546",
+      "CC-0641",
+      "CC-0699",
+      "CC-0992"
+    ],
+    "summary": "Legitimate (none) with exposure $0.00. Alert fired by risk_score on txn 3450629 ($100.09, online, risk 0.57) on C04570-K1. Live TigerGraph graph reachable via MCP; offline indexes mirror the installed GSQL queries. Burst of 3 online txns within 48h on this card (amounts ['$100.09', '$99.96', '$100.09']).",
+    "written_to_graph": true,
+    "graph_case_id": "CASE-HHG-017",
+    "trigger_type": "risk_score",
+    "card_id": "C04570-K1",
+    "customer_id": "C04570",
+    "flagged_txn_id": "3450629",
+    "initial_probability": 0.42,
+    "policy_trace": [
+      {
+        "policy": "R1",
+        "stages": [
+          "initial"
+        ],
+        "actions": [
+          "VERIFY_WITH_CUSTOMER"
+        ]
+      },
+      {
+        "policy": "R4",
+        "stages": [
+          "initial"
+        ],
+        "actions": [
+          "MONITOR_CARD"
+        ]
+      }
+    ],
+    "graph_snapshot": {
+      "card_id": "C04570-K1",
+      "flagged_txn_id": "3450629",
+      "nodes": [
+        {
+          "id": "CASE-HHG-017",
+          "kind": "case",
+          "label": "HHG-017",
+          "detail": "legitimate \u00b7 none"
+        },
+        {
+          "id": "C04570-K1",
+          "kind": "card",
+          "label": "C04570-K1",
+          "detail": "risk_score \u00b7 59 txns in card history"
+        },
+        {
+          "id": "3450629",
+          "kind": "txn",
+          "label": "txn 3450629",
+          "detail": "$100.09 \u00b7 online \u00b7 risk 0.57 \u00b7 2016-11-11",
+          "flagged": true,
+          "in_scope": false,
+          "first": false,
+          "amt": 100.09,
+          "ts": "2016-11-11 23:46",
+          "channel": "online"
+        },
+        {
+          "id": "C00273-K1",
+          "kind": "card",
+          "label": "C00273-K1",
+          "detail": "shared origin: shared device profile Windows | Windows 10 | chrome 65.0 | 1"
+        },
+        {
+          "id": "C00750-K4",
+          "kind": "card",
+          "label": "C00750-K4",
+          "detail": "shared origin: shared device profile Windows | Windows 10 | chrome 65.0 | 1"
+        },
+        {
+          "id": "C01155-K2",
+          "kind": "card",
+          "label": "C01155-K2",
+          "detail": "shared origin: shared device profile Windows | Windows 10 | chrome 65.0 | 1"
+        },
+        {
+          "id": "C01162-K1",
+          "kind": "card",
+          "label": "C01162-K1",
+          "detail": "shared origin: shared device profile Windows | Windows 10 | chrome 65.0 | 1"
+        },
+        {
+          "id": "C01757-K1",
+          "kind": "card",
+          "label": "C01757-K1",
+          "detail": "shared origin: shared device profile Windows | Windows 10 | chrome 65.0 | 1"
+        },
+        {
+          "id": "Windows | Windows 10 | chrome 65.0 | 1920x1080",
+          "kind": "device",
+          "label": "Windows | Windows 10 | chrome 65.0 | 1920x",
+          "detail": "shared device profile Windows | Windows 10 | chrome 65.0 | 1920x1080"
+        },
+        {
+          "id": "CC-0318",
+          "kind": "prior",
+          "label": "CC-0318",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-0546",
+          "kind": "prior",
+          "label": "CC-0546",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-0641",
+          "kind": "prior",
+          "label": "CC-0641",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-0699",
+          "kind": "prior",
+          "label": "CC-0699",
+          "detail": "similar closed case"
+        },
+        {
+          "id": "CC-0992",
+          "kind": "prior",
+          "label": "CC-0992",
+          "detail": "similar closed case"
+        }
+      ],
+      "edges": [
+        {
+          "from": "CASE-HHG-017",
+          "to": "C04570-K1",
+          "label": "investigates"
+        },
+        {
+          "from": "C04570-K1",
+          "to": "3450629",
+          "label": "flagged"
+        },
+        {
+          "from": "C04570-K1",
+          "to": "C00273-K1",
+          "label": "shared origin"
+        },
+        {
+          "from": "C04570-K1",
+          "to": "C00750-K4",
+          "label": "shared origin"
+        },
+        {
+          "from": "C04570-K1",
+          "to": "C01155-K2",
+          "label": "shared origin"
+        },
+        {
+          "from": "C04570-K1",
+          "to": "C01162-K1",
+          "label": "shared origin"
+        },
+        {
+          "from": "C04570-K1",
+          "to": "C01757-K1",
+          "label": "shared origin"
+        },
+        {
+          "from": "C04570-K1",
+          "to": "Windows | Windows 10 | chrome 65.0 | 1920x1080",
+          "label": "uses"
+        },
+        {
+          "from": "CASE-HHG-017",
+          "to": "CC-0318",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-017",
+          "to": "CC-0546",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-017",
+          "to": "CC-0641",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-017",
+          "to": "CC-0699",
+          "label": "similar"
+        },
+        {
+          "from": "CASE-HHG-017",
+          "to": "CC-0992",
+          "label": "similar"
+        }
+      ]
+    }
+  },
+  "evidence_requests": [
+    {
+      "type": "customer_validation",
+      "asked_after_step": 8,
+      "assumed_response": "Customer confirms the transaction is theirs (recognized merchant/amount)"
+    }
+  ],
+  "next_best_actions": {
+    "initial": [
+      {
+        "action": "VERIFY_WITH_CUSTOMER",
+        "route": "auto",
+        "reason": "R1: uncertain, verify"
+      },
+      {
+        "action": "MONITOR_CARD",
+        "route": "auto",
+        "reason": "R4"
+      }
+    ],
+    "final": [
+      {
+        "action": "CLOSE_NO_FRAUD",
+        "route": "auto",
+        "reason": "legitimate: alert cleared as false alarm"
+      },
+      {
+        "action": "GENERATE_REPORT",
+        "route": "auto",
+        "reason": "record the investigation"
+      }
+    ],
+    "what_changed": "Assumed customer_validation response ('Customer confirms the transaction is theirs (recognized merchant/amount)') moved probability 0.42->0.02; actions updated per policy."
+  },
+  "sar": {
+    "file": false,
+    "reason": "No report: verdict=legitimate, exposure=$0.00, shared origin (shared device profile Windows | Windows 10 | chrome 65.0 | 1920x1080) recorded but unconfirmed (3a)",
+    "narrative": "",
+    "subjects": [],
+    "total_amount_usd": 0,
+    "activity_dates": []
+  },
+  "stop_reason": "Probability 0.02 with 8 independent evidence items \u2014 defensible stop (policy 6).",
+  "tool_calls": 11,
+  "tokens": 3600,
+  "latency_s": 6.3
+}

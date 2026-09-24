@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+.streamlit/
+*.log
+# 675MB benchmark file from the organizers — judges already have it.
+# Keep locally for scripts/load_graph.py + scripts/run_cases.py; do not commit.
+HHGOA_IEEE/transactions.csv
