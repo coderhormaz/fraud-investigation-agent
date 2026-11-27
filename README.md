@@ -1,7 +1,7 @@
 # Fraud Investigation Agent
 
-An AI agent that takes a fraud alert — a risk score, a customer complaint, or an
-analyst's hunch — and drives it to a **defensible next action**: investigate the
+An AI agent that takes a fraud alert - a risk score, a customer complaint, or an
+analyst's hunch - and drives it to a **defensible next action**: investigate the
 graph, assess uncertainty, gather evidence through policy-approved channels, then
 recommend actions with approval routes, a case record, and a regulatory report
 when one is due.
@@ -9,15 +9,15 @@ when one is due.
 Built on the **HHGOA_IEEE** dataset (IEEE-CIS card transactions: ~590k txns,
 ~13.5k customers, 20 cases).
 
-**Bottom line:** 20/20 cases investigated and schema-validated — **10 fraud, 9
-legitimate, 1 uncertain** — against a **live TigerGraph Savanna** graph
+**Bottom line:** 20/20 cases investigated and schema-validated - **10 fraud, 9
+legitimate, 1 uncertain** - against a **live TigerGraph Savanna** graph
 (590,742 transactions, 6 installed GSQL queries, 20 case vertices written back).
 
 ---
 
 ## 1. The investigation flow
 
-Every case runs the same loop — the agent stops as soon as the evidence supports
+Every case runs the same loop - the agent stops as soon as the evidence supports
 a defensible action, and says why it stopped:
 
 ```
@@ -25,23 +25,23 @@ Trigger → Investigate → Assess → Evidence? → Act → Explain → Memoriz
             (graph)      (risk)    (verify)   (policy)  (why)    (graph)
 ```
 
-- **Trigger** — risk-score alert, `customer_report` ("I never made this
+- **Trigger** - risk-score alert, `customer_report` ("I never made this
   purchase"), or `analyst_request` (e.g. "several cards share one odd device").
-- **Investigate** — card windows, device rings, region history, email fan-out,
+- **Investigate** - card windows, device rings, region history, email fan-out,
   burst detection, card-testing sequences. Six installed GSQL queries do the
   traversals; a local engine with identical semantics keeps every run
   reproducible.
-- **Assess** — deterministic detectors + calibrated scorer produce a fraud
-  probability. **The LLM never does fraud math** — it only writes prose.
-- **Evidence?** — on weak signals the agent asks the cardholder (validation),
-  requests step-up auth, or asks an analyst — all `auto`-route, all simulated
+- **Assess** - deterministic detectors + calibrated scorer produce a fraud
+  probability. **The LLM never does fraud math** - it only writes prose.
+- **Evidence?** - on weak signals the agent asks the cardholder (validation),
+  requests step-up auth, or asks an analyst - all `auto`-route, all simulated
   with the assumption recorded in the file.
-- **Act** — a deterministic policy engine (rules R1–R10) turns evidence into
+- **Act** - a deterministic policy engine (rules R1–R10) turns evidence into
   ordered actions with approval routes (`auto` / `L1` team lead / `L2` fraud
   manager). Initial recommendation first, final recommendation after evidence.
-- **Explain** — every action cites the evidence and the rule number; every case
+- **Explain** - every action cites the evidence and the rule number; every case
   records its stop reason.
-- **Memorize** — the case is written back to TigerGraph as an
+- **Memorize** - the case is written back to TigerGraph as an
   `InvestigationCase` vertex, so the next investigation can find it.
 
 ## 2. See it in 5 minutes
@@ -57,7 +57,7 @@ uvicorn server:app --port 8000                    # REST API
 streamlit run app.py                              # analyst dashboard
 ```
 
-No keys? The agent still runs end to end — prose falls back to extractive
+No keys? The agent still runs end to end - prose falls back to extractive
 summaries and the graph engine runs offline. With keys, you get the full live
 path (MCP queries, LLM-polished summaries, case write-back).
 
@@ -98,10 +98,10 @@ path (MCP queries, LLM-polished summaries, case write-back).
 | Capability | Where | What it does |
 |---|---|---|
 | Graph storage | `gsql/schema.gsql` | Customer→Card→Transaction→Device/Email/Region + ClosedCase + InvestigationCase |
-| GSQL traversals | `gsql/queries.gsql` | `card_window`, `device_neighbors`, `region_history`, `card_history_stats`, `email_fanout`, `closed_cases_by_pattern` — all installed and probed live |
+| GSQL traversals | `gsql/queries.gsql` | `card_window`, `device_neighbors`, `region_history`, `card_history_stats`, `email_fanout`, `closed_cases_by_pattern` - all installed and probed live |
 | MCP tools | `agent/mcp_client.py`, `agent/mcp_config.py` | Liveness probe, installed-query calls, `InvestigationCase` write-back over `tigergraph-mcp` |
 | GraphRAG memory | `agent/graphrag.py` | Retrieves similar closed cases (CC-xxxx) as investigation context; every closed case cites into `similar_prior_cases` |
-| Case write-back | `agent/orchestrator.py` → `add_case_vertex` | All 20 cases exist as live vertices — later cases can retrieve them |
+| Case write-back | `agent/orchestrator.py` → `add_case_vertex` | All 20 cases exist as live vertices - later cases can retrieve them |
 
 Design notes worth knowing: edges are `UNDIRECTED` because fraud rings are
 walked both ways (documented in the schema); primary IDs are mirrored as
@@ -110,15 +110,15 @@ Both were discovered by testing against the live workspace, not assumed.
 
 ## 5. Three cases that show the range
 
-- **HHG-006 — account takeover, $1,906.** Burst + new device + proxy + mixed
+- **HHG-006 - account takeover, $1,906.** Burst + new device + proxy + mixed
   channels → step-up and customer check first (R1), denial → `BLOCK_CARD`
   (L1) + case + `FILE_REPORT` (L2) + connected-card monitoring. Probability
   0.97, 8 evidence items.
-- **HHG-014 — the uncertain one.** Analyst tip on a txn scored **0.05** led to a
+- **HHG-014 - the uncertain one.** Analyst tip on a txn scored **0.05** led to a
   **23-card shared-device ring** matching no known pattern → `undocumented`,
   analyst evidence requested, `ESCALATE_TO_ANALYST` + monitoring, no report
   (unconfirmed). Uncertainty handled, not forced.
-- **HHG-003 — legitimate.** Customer dispute matching their own recurring
+- **HHG-003 - legitimate.** Customer dispute matching their own recurring
   pattern → verify + warn, **no block** (R7). Half the pack is legitimate; the
   agent clears those instead of blocking everything.
 
@@ -152,10 +152,10 @@ python -c "from agent.mcp_client import is_live; print(is_live())"  # True with 
 ## 8. Known limitations (honest)
 
 - Per-case evidence comes from an offline engine with **identical semantics** to
-  the installed GSQL (verified by probe) — zero query cost per case, fully
+  the installed GSQL (verified by probe) - zero query cost per case, fully
   reproducible. Live queries back the dashboard story and write-back.
 - Closed-case history and policy docs are retrieved from local CSV/text rather
-  than TigerVector — the retrieval interface is isolated in `graphrag.py`.
+  than TigerVector - the retrieval interface is isolated in `graphrag.py`.
 - Simulated customer/analyst replies are disclosed heuristics; a production
   deployment would plug in the real reply channels.
 
