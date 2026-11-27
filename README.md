@@ -1,4 +1,4 @@
-# HHGOA · Agentic Fraud Investigation on TigerGraph
+# Fraud Investigation Agent
 
 An AI agent that takes a fraud alert — a risk score, a customer complaint, or an
 analyst's hunch — and drives it to a **defensible next action**: investigate the
@@ -6,8 +6,8 @@ graph, assess uncertainty, gather evidence through policy-approved channels, the
 recommend actions with approval routes, a case record, and a regulatory report
 when one is due.
 
-Built for the Hacker House Goa hackathon on the **HHGOA_IEEE** dataset (IEEE-CIS
-card transactions: ~590k txns, ~13.5k customers, 20 exam cases).
+Built on the **HHGOA_IEEE** dataset (IEEE-CIS card transactions: ~590k txns,
+~13.5k customers, 20 cases).
 
 **Bottom line:** 20/20 cases investigated and schema-validated — **10 fraud, 9
 legitimate, 1 uncertain** — against a **live TigerGraph Savanna** graph
@@ -93,7 +93,7 @@ path (MCP queries, LLM-polished summaries, case write-back).
             cases/HHG-*.json        Streamlit dashboard + FastAPI
 ```
 
-## 4. How TigerGraph is used (judging-relevant)
+## 4. How TigerGraph is used
 
 | Capability | Where | What it does |
 |---|---|---|
@@ -101,7 +101,7 @@ path (MCP queries, LLM-polished summaries, case write-back).
 | GSQL traversals | `gsql/queries.gsql` | `card_window`, `device_neighbors`, `region_history`, `card_history_stats`, `email_fanout`, `closed_cases_by_pattern` — all installed and probed live |
 | MCP tools | `agent/mcp_client.py`, `agent/mcp_config.py` | Liveness probe, installed-query calls, `InvestigationCase` write-back over `tigergraph-mcp` |
 | GraphRAG memory | `agent/graphrag.py` | Retrieves similar closed cases (CC-xxxx) as investigation context; every closed case cites into `similar_prior_cases` |
-| Case write-back | `agent/orchestrator.py` → `add_case_vertex` | All 20 exam cases exist as live vertices — later cases can retrieve them |
+| Case write-back | `agent/orchestrator.py` → `add_case_vertex` | All 20 cases exist as live vertices — later cases can retrieve them |
 
 Design notes worth knowing: edges are `UNDIRECTED` because fraud rings are
 walked both ways (documented in the schema); primary IDs are mirrored as
@@ -138,8 +138,8 @@ Both were discovered by testing against the live workspace, not assumed.
 | `scripts/check_fixes.py` | README-strict audit (flagged∈affected, initial/final, SAR agreement) |
 | `app.py`, `graph_view.py` | Analyst dashboard: graph, evidence, decision journey, actions, SAR, queue |
 | `server.py` | FastAPI: `POST /investigate`, `GET /cases`, `/health` |
-| `cases/HHG-001..020.json` | The 20 submission answer files |
-| `docs/` | Blog draft, demo script, Savanna setup, submission checklist |
+| `cases/HHG-001..020.json` | The 20 case result files |
+| `docs/` | Blog draft, demo script, Savanna setup, checklist |
 
 ## 7. Verify it yourself
 
@@ -159,8 +159,7 @@ python -c "from agent.mcp_client import is_live; print(is_live())"  # True with 
 - Simulated customer/analyst replies are disclosed heuristics; a production
   deployment would plug in the real reply channels.
 
-## 9. Submission
+## 9. Demo
 
-- Working agent + 20 answer files: this repo (`cases/`)
-- Demo video, blog post, social post (`@TigerGraphDB`): linked at submission
+- Working agent + 20 case files: this repo (`cases/`)
 - LLM: `gpt-oss-20b` via Groq (`GROQ_API_KEY`); secrets stay in `.env`, never committed
